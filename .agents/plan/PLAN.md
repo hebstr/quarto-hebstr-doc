@@ -13,9 +13,9 @@
   - The user deferred the full step on 2026-09-15 for want of a ready file, with no due date.
   - Rejected: a Word-driven post-render script producing `example.pdf`, judged too heavy by the user.
   - Owed: `example.pdf` was last committed on 2026-11-14 (8dcefb7) and the DOCX output has changed since (d7434ad, title and subtitle sizes; two callouts added to `example.qmd` on 2026-11-19), so it is stale until the next hand export.
-- [x] Toggle and format links in a fixed left rail (2026-11-14): `toggle-position.html` builds `.hebstr-rail` in the left page gutter, `theme-base.scss` styles it, `AGENTS.md` holds its geometry and `CHANGELOG.md` records it.
+- [x] Toggle and format links in a fixed left rail (2026-11-14): `toggle-position.html` builds `.hebstr-rail` in the left page gutter, `theme-base.scss` styles it, DESIGN-HTML-CHROME.md holds its rationale and measurements and `CHANGELOG.md` records it.
   - Open: the rail's panel is barely distinct from the page in dark mode (same tint relation as the TOC panel), the rail between 768 and 1100 px and over a `.column-screen` block are unchecked, dark mode was not re-captured at 768 px and above after the page gutters were widened, and a capture taken after a scroll came out blank (headless artefact or not, unexplained).
-  - Open below 768 px (geometry in `AGENTS.md`): a page with no title block at all, and Firefox (it cannot start under the agent's sandbox), are unmeasured.
+  - Open below 768 px (geometry in DESIGN-HTML-CHROME.md): a page with no title block at all, and Firefox (it cannot start under the agent's sandbox), are unmeasured.
   - Open, pre-existing: from 768 to 1030 px the grid minimums exceed the window (a mobile viewport zooms out to 1030 px).
   - Phone fixes of 2026-11-19 (long URLs: `scrollWidth` 1247 px at 420 px before; filetree scroll): measured at 420 px, the tree also at 320 px, depth-2 tree only; Firefox and Safari not run; no probe covers either.
   - Open: the floating toggle of a page with Quarto's own sidebar, at 768 px and above, keeps Quarto's text colour (unmeasured).

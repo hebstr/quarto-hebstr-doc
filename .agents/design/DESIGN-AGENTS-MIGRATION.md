@@ -58,5 +58,5 @@ Measured on 2026-12-13: none had reappeared in `~/dotfiles`, `site-alisp` or `ed
 ## Open
 
 - **No mechanism keeps a private consumer's content out of a new note.** The read covered the notes of 2026-12-13; a note written later is published with whatever a session puts in it, and `gitleaks` matches credentials, not prose. Both precedents wrote a routing rule into their `AGENTS.md` for their own sensitive class; none was approved here.
-- **Four citations of CDP drivers do not resolve for a public reader**, the drivers living in the ignored `.agents/screenshots/` (`AGENTS.md`, `DESIGN-GT-FIT.md`, `PLAN.md`).
+- **Four citations of CDP drivers do not resolve for a public reader**, the drivers living in the ignored `.agents/screenshots/` (`DESIGN-HTML-CHROME.md`, `DESIGN-GT-FIT.md`, `PLAN.md`; the two of `DESIGN-HTML-CHROME.md` moved there from `AGENTS.md` on 2026-12-13).
 - **The captures `DESIGN-COLLAB-COMMENTS.md` names under `.claude/screenshots/threads-stair*`** were no longer on disk at the move; the dated measurement keeps the former path as record.
