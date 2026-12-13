@@ -58,6 +58,15 @@
 - [x] Render probes in a temporary directory (2026-12-13): each `tests/*.sh` renders in a `mktemp -d` holding a copy of `_extensions/` and its fixture; DESIGN-RENDER-PROBES.md holds the shape.
 - [ ] Options schema `_schema.yml` (decided with the user on 2026-12-13, the extension being meant for other users in time), on the model of `mcanouil/quarto-code-window`, whose filter validates the options at render against a Quarto Wizard v2 schema.
   - The schema can describe options, shortcodes, formats, attributes, classes and projects; the two MIT validation modules already sit in the embedded code-window's `_vendor/`.
+  - Deferred by the user on 2026-12-13 at the approval step of its `/design`, with no date set: nothing was decided, and the premise records listed below stay as they are.
+  - Measured by that `/design`, for reuse when it resumes:
+    - the v2 `options` section reads only `meta.extensions.<name>` (`extract_meta_options` in the vendored `schema.lua`), and hebstr-doc declares none; `collab-comments` is top-level metadata, reachable at most through `formats`, whose keying for a custom format name is unchecked;
+    - `shortcodes` takes a positional argument and named attributes, so `script` and `filetree` fit; the SCSS variables, `filetree.yml`, the `anx` labels and Quarto's own `light-content` and `dark-content` have no section;
+    - both shortcodes already validate their attributes at render (`known_kwargs`, `to_bool`, `to_mode`, the `warn` helper), so the new gain is editor completion;
+    - Quarto Wizard 3.6.3 looks for `_schema.yml` under `_extensions/<owner>/<name>` or `_extensions/<name>` (read in its bundle); completion in a consumer `.qmd` is untested;
+    - `quarto pandoc lua` reads a `_schema.yml` through `pandoc.read`, so a luaunit test can compare its attributes with `known_kwargs` (scratch trial).
+  - Proposal left unapproved: a descriptive schema, `shortcodes` only, no render validation, nothing vendored, the premise kept until a milestone (first consumer outside the user's projects, or a listing request).
+    Rejected in it: vendoring the validator (3,587 lines across four modules, and diagnostics leave the `warn` prefix); requiring from code-window's `_vendor/`, a private layout `quarto update --embed` replaces whole.
   - Owed: `/design`, which must first settle the « no consumer but its author » premise this intent reopens, in every record stating it: `AGENTS.md` « Release and git », DESIGN-FILETREE-PROFILES.md, the publishing ruling of RECO-SHORTCODES-EXTRACTION.md, the public-API passages of PLAN-FEAT.md, the install-route row of PLAN-DEFERRED.md, memory `feedback_review_severity_hebstr_doc`.
 - [ ] Migrate the French sections of DESIGN-DOCX-GT-WIDTH.md to English, in a conversation of its own.
 - [ ] Move `script` and `filetree` out into standalone Quarto extensions (reopened 2026-09-27, widened to sharing the theme with `quarto-hebstr-book`).
