@@ -70,6 +70,21 @@ local function to_bool(name, text, default)
   return default
 end
 
+local function code_window_enabled(meta)
+  local options = meta and meta.extensions and meta.extensions["code-window"]
+  local enabled = nil
+  if type(options) == "table" then
+    enabled = options.enabled
+  end
+  if enabled == nil then
+    return true
+  end
+  if type(enabled) == "boolean" then
+    return enabled
+  end
+  return booleans[pandoc.utils.stringify(enabled):lower()] ~= false
+end
+
 local function parse_lines(spec)
   if not spec then
     return nil, nil
@@ -154,7 +169,7 @@ local function ensure_js()
 end
 
 return {
-  ["script"] = function(args, kwargs)
+  ["script"] = function(args, kwargs, meta)
     if not quarto.doc.is_format("html:js") then
       return {}
     end
@@ -240,7 +255,7 @@ return {
     end
 
     local code = pandoc.CodeBlock(content, pandoc.Attr("", classes, cb_attrs))
-    if lang ~= "" then
+    if lang ~= "" and code_window_enabled(meta) then
       code = quarto.DecoratedCodeBlock({ filename = lang, code_block = code })
     end
 

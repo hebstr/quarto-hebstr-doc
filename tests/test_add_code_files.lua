@@ -57,6 +57,20 @@ function TestAddCodeFiles:test_a_labelled_block_is_wrapped_in_its_window_node()
   lu.assertEquals(bare.t, "CodeBlock")
 end
 
+function TestAddCodeFiles:test_a_document_that_disables_code_window_gets_no_window()
+  local sc = support.load_shortcode(FILTER, HTML)
+  local function first(enabled)
+    local meta = { extensions = { ["code-window"] = { enabled = enabled } } }
+    return sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({}), meta).content[1]
+  end
+  lu.assertEquals(first(false).t, "CodeBlock")
+  lu.assertEquals(first("no").t, "CodeBlock")
+  lu.assertEquals(first(true).t, "Div")
+  lu.assertEquals(first(nil).t, "Div")
+  lu.assertEquals(first("wobble").t, "Div")
+  lu.assertEquals(#support.warnings, 0)
+end
+
 function TestAddCodeFiles:test_start_from_follows_the_lower_bound_only()
   local sc = support.load_shortcode(FILTER, HTML)
   local lower = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "2-" })))

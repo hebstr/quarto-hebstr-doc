@@ -3,7 +3,7 @@ local function opens_fold(block)
     return false
   end
   local raw = block.content[1]
-  return raw.t == "RawInline" and raw.format == "html" and raw.text:match('^<details class="code%-fold">') ~= nil
+  return raw.t == "RawInline" and raw.format == "html" and raw.text:match('^<details[^>]* class="code%-fold[ "]') ~= nil
 end
 
 local function closes_fold(block)

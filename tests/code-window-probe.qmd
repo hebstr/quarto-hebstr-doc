@@ -3,10 +3,22 @@ title: Code window probe
 format: hebstr-doc-html
 ---
 
-The fence below is not an executable chunk, so this probe renders without R.
+The blocks below are not executable chunks, so this probe renders without R.
 
 ```sql
 SELECT 1;
 ```
 
 {{< script hello.R >}}
+
+::: {.cell}
+```r {.cell-code code-fold="show"}
+x <- 1
+```
+:::
+
+::: {.cell}
+```r {.cell-code filename="demo.R" code-fold="true"}
+y <- 2
+```
+:::

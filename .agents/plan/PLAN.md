@@ -118,8 +118,8 @@
   - Mechanisms, the measurement behind the acceptance and the per-chunk way out (`collapse: false`): `CLAUDE.md` at `b28c41a`, section « SCSS architecture ».
   - Rejected: staying on 1.1.5, which keeps the fictitious `default` language glued to outputs; hand-copying the clone, which leaves the `--embed` precedent.
   - Fragile hypothesis: the `cw-auto` contract `{{< script >}}` depends on. It broke silently at 1.9.1 (2026-12-14) and `tests/code-window.sh` now renders both sides (DESIGN-CODE-WINDOW.md).
-- **code-window moved from 1.5.1 to 1.11.0** (2026-12-14): Quarto 1.10.19 becomes the minimum, `post-render.lua` is wired, the `script` shortcode builds its own window and `filters/code-fold-window.lua` lifts `code-fold` out of the window; on `example.qmd` the 15 windows keep the computed styles of 1.5.1 and three element captures are pixel-identical.
-  - Measurements, the three adaptations and what stays open: DESIGN-CODE-WINDOW.md.
+- **code-window moved from 1.5.1 to 1.11.0** (2026-12-14): Quarto 1.10.19 becomes the minimum, `post-render.lua` is wired, the `script` shortcode builds its own window unless the document turns code-window off, `filters/code-fold-window.lua` lifts every `code-fold` out of its window, and `--code-window-bg` stays upstream's; on `example.qmd` the 15 windows keep the computed styles of 1.5.1 and three element captures are pixel-identical.
+  - Measurements, the adaptations, the edge cases compared against 1.5.1 and what stays open: DESIGN-CODE-WINDOW.md.
   - Open: Quarto 1.10.19 itself is not rendered here (1.11.9 only).
 - **Naming**: the `-doc` suffix leaves room for other `hebstr-*` extensions (rename from `quarto-hebstr` done 2026-04-28).
 - **`fonts/register.R` stays out of the README** (2026-08-01): the user sources it from their own consumers. Do not reintroduce it as a fix for an oversight.

@@ -1,0 +1,9 @@
+---
+title: Code window off probe
+format: hebstr-doc-html
+extensions:
+  code-window:
+    enabled: false
+---
+
+{{< script hello.R >}}

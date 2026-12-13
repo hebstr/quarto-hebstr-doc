@@ -20,6 +20,8 @@ The project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - fix: Style the colour toggle of a phone like the desktop rail's, so it stays visible on the dark scheme.
 - fix: Wrap long URLs in links, references and notes at the column edge, so a long link no longer widens the page on a phone.
 - fix: Keep each file tree entry on one line on a phone and scroll the tree sideways like a code block, so descriptions no longer wrap.
+- fix: Show the « Code » button of a folded block with a `filename` above its window, as for every other folded block.
+- fix: Make the highlighted-lines chip of a code window readable on the dark scheme.
 
 ### Refactoring
 
