@@ -3,7 +3,7 @@
     "Manually managed (no 'Generator' key), so Quarto will not overwrite it.",
     "Library and plugin are vendored under .luals/ with repo-relative paths so the",
     "editor, CI, and collaborators all resolve them without an absolute Quarto path.",
-    "Source: /opt/quarto/share/lua-types and /opt/quarto/share/lua-plugin, Quarto 1.9.38.",
+    "Source: /opt/quarto/share/lua-types and /opt/quarto/share/lua-plugin, Quarto 1.11.9.",
     "Re-sync with: cp -r /opt/quarto/share/lua-types/. .luals/types/ && cp /opt/quarto/share/lua-plugin/plugin.lua .luals/plugin.lua"
   ],
   "Lua.runtime.version": "Lua 5.4",
