@@ -390,7 +390,6 @@ def build_styles(styles):
             ppr='<w:keepNext/><w:spacing w:before="240" w:after="240"/>',
         ),
     )
-    # Body Text Char carries 11 pt, which a link inside a 10 pt caption must not inherit
     styles = replace_style(
         styles,
         "Hyperlink",
@@ -442,11 +441,9 @@ def build_styles(styles):
         ),
     )
 
-    # A paragraph style, since Word keeps a character style's b val=0 bold in a bold paragraph
     subtitle_rpr = '<w:b w:val="0"/><w:bCs w:val="0"/>' + color("555555") + sz(18)
     added = (
         "".join(
-            # A title followed by a subtitle, so the gap between the lines is not the caption's
             style(
                 "paragraph",
                 f"{sid}Title",
@@ -497,7 +494,6 @@ def build_styles(styles):
         '<w:spacing w:before="40" w:after="40"/>',
         rpr='<w:b/><w:noProof/><w:sz w:val="22"/>',
     )
-    # One level per heading the template numbers, so raising toc-depth needs no rebuild
     for level in range(2, 10):
         added += style(
             "paragraph",
@@ -616,7 +612,6 @@ def build_settings(text):
         text,
         "autoHyphenation",
     )
-    # Word offers to update the table of contents on open, a field no render can fill
     text = sub1(
         r"<w:footnotePr>",
         '<w:updateFields w:val="true"/><w:footnotePr>',

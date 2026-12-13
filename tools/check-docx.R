@@ -1,11 +1,3 @@
-# Asserts the invariants a DOCX rendered through hebstr-doc-docx owes its
-# readers, read off the produced file rather than off template.dotx: that is
-# what a consumer receives, and it covers styles, geometry and media at once.
-# None of these failures stops a render, and LibreOffice converts every one of
-# them without a warning, so this is the only place they surface.
-#
-# Usage: Rscript tools/check-docx.R <file.docx>
-
 library(xml2)
 
 text_width_in <- 6.2958
