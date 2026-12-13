@@ -8,13 +8,8 @@
 /*.docx
 
 # Render probes staged at the root by tests/*.sh
-/anx-float-probe.qmd
-/docx-cell-probe.qmd
-/docx-template-probe.qmd
-/figure-pair-probe.qmd
+/*-probe.qmd
 /figure-pair-project/
-/python-syntax-probe.qmd
-/r-syntax-probe.qmd
 
 # R
 .Rhistory
