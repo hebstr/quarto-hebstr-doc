@@ -55,7 +55,6 @@
   - Measured on quarto 1.10.19: zero warning, and `QUARTO_PROJECT_OUTPUT_FILES` still reaches the script.
   - Constraints: the entry path keeps a slash (a bare basename fails with `Failed to spawn`); it then runs under the `PATH`'s `python3`, so it stays stdlib only.
   - Sites to change: its docstring, the comment naming it in `filters/collab-comments.lua`, the `post-render` block of `README.md`, `SCRIPT` in `tests/thread-docx.py`, each consumer's `_quarto.yml`.
-- [ ] `tests/docx-template.sh` and `tests/docx-cell.sh` render with `--quiet`, against `AGENTS.md` § Validation: a code fix of its own.
 - [ ] Migrate the French sections of DESIGN-DOCX-GT-WIDTH.md to English, in a conversation of its own.
 - [ ] Move `script` and `filetree` out into standalone Quarto extensions (reopened 2026-09-27, widened to sharing the theme with `quarto-hebstr-book`).
   - Next: `/design` in a new conversation; its brief is the « Reopened » section of RECO-SHORTCODES-EXTRACTION.md.
