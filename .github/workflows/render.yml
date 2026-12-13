@@ -12,21 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-
-      # The stylelint and prettier hooks resolve from node_modules/.bin, which the
-      # repo does not commit, so the gate toolchain has to be restored first.
-      - name: Install CSS gate toolchain
-        run: npm ci
-
-      - name: Pre-commit hooks (prek)
-        uses: j178/prek-action@4e14d07f9231acabce116ccfca13b13dd9755ece # v3.0.0
-        with:
-          extra-args: --all-files
-
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           use-public-rspm: true

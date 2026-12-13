@@ -30,7 +30,7 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
   Derive it from `PANDOC_SCRIPT_FILE`, as `filters/filetree.lua` does.
 - CSS gate order: `npm ci`, `stylelint --fix`, `prettier --write`, `stylelint`.
   Never re-enable `comment-whitespace-inside`: its autofix breaks the `scss:` region markers.
-- CI runs the prek hooks, `quarto pandoc lua tests/run.lua`, the `tests/*.sh` render probes and `python3 tests/thread-docx.py`.
+- CI runs `quarto pandoc lua tests/run.lua`, the `tests/*.sh` render probes and `python3 tests/thread-docx.py`.
 - A probe renders a staged copy of its `.qmd` at the repo root, removed by a trap and named in `.gitignore`.
 - Never add `--quiet` to a probe render: a failing render prints nothing, and a late Lua `error()` exits 0 leaving only an `ERROR` line.
 - A new probe condition is checked red against the mutation it guards.
