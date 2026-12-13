@@ -57,7 +57,6 @@
   - Sites to change: its docstring, the comment naming it in `filters/collab-comments.lua`, the `post-render` block of `README.md`, `SCRIPT` in `tests/thread-docx.py`, each consumer's `_quarto.yml`.
 - [ ] `tests/docx-template.sh` and `tests/docx-cell.sh` render with `--quiet`, against `AGENTS.md` § Validation: a code fix of its own.
 - [ ] Migrate the French sections of DESIGN-DOCX-GT-WIDTH.md to English, in a conversation of its own.
-- [ ] The root `prek.toml` carries no `end-of-file-fixer` scoped to `^\.agents/`, owed by the un-nesting of 2026-12-13 (DESIGN-AGENTS-MIGRATION.md « Open », with the line to add).
 - [ ] Move `script` and `filetree` out into standalone Quarto extensions (reopened 2026-09-27, widened to sharing the theme with `quarto-hebstr-book`).
   - Next: `/design` in a new conversation; its brief is the « Reopened » section of RECO-SHORTCODES-EXTRACTION.md.
   - A standalone `script` must carry the two `script` decisions below. The Naming decision anticipates an extraction.

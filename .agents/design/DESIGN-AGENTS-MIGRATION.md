@@ -13,7 +13,7 @@ It lifts, for this project, the refusal of 2026-09-30 to publish the notes (`~/d
 4. **Renames**: `DEFERRED.md` became `plan/PLAN-DEFERRED.md`; `PLAN.md` and `PLAN-FEAT.md` went to `plan/`; the seven `DESIGN-*` to `design/`; `DOCX-GT-WIDTH.md` and `DOCX-TEMPLATE.md` became `design/DESIGN-DOCX-GT-WIDTH.md` and `design/DESIGN-DOCX-TEMPLATE.md`, `DOCX-` being no note type; the RECO went to `reco/`, the empty `HANDOFF.md` to `handoff/`, the ignored `screenshots/` to `.agents/screenshots/`. Links and live citations were rewritten; dated narratives keep the former names.
 5. **The nested history is archived as a bundle and not imported**: `~/archive/pro-misc/quarto-hebstr-doc-claude-notes-2026-12-13.bundle`, 169 commits, verified complete and read back (`b28c41a:CLAUDE.md`) on 2026-12-13. The two `git -C .claude show b28c41a:CLAUDE.md` recovery paths now point at the reading procedure of `AGENTS.md`, section « Tracking notes ».
 6. **`.claude/` was removed whole**, `settings.local.json` and its seven permission entries included.
-7. **The gate**: `prose-lint` keeps running on the notes, and its one hit (an en-dash range in `DESIGN-DOCX-TEMPLATE.md`) was rewritten as words; `.claude/prek.toml` went with `.claude/`. The `end-of-file-fixer` hook scoped to `^\.agents/` is not in the root `prek.toml` yet: « Open ».
+7. **The gate**: `prose-lint` keeps running on the notes, and its one hit (an en-dash range in `DESIGN-DOCX-TEMPLATE.md`) was rewritten as words; `.claude/prek.toml` went with `.claude/`, and the root `prek.toml` took `end-of-file-fixer` scoped to `^\.agents/`, as in `site-alisp/prek.toml`; `gitleaks` and `check-merge-conflict` were already there.
 8. **The machine-wide records follow**: live references to the former paths in the memories and in `~/dotfiles` are rewritten, dated narratives left as records.
 
 ## Why `AGENTS.md` at the root, against keeping `.claude/CLAUDE.md`
@@ -57,7 +57,6 @@ Measured on 2026-12-13: none had reappeared in `~/dotfiles`, `site-alisp` or `ed
 
 ## Open
 
-- **`end-of-file-fixer` scoped to `^\.agents/` is not in the root `prek.toml`.** The edit was refused on 2026-12-13 by the auto mode classifier, which gave no verdict, and was not retried. It is the line `{ id = "end-of-file-fixer", files = '^\.agents/' },` in the `pre-commit-hooks` block, as in `site-alisp/prek.toml`.
 - **No mechanism keeps a private consumer's content out of a new note.** The read covered the notes of 2026-12-13; a note written later is published with whatever a session puts in it, and `gitleaks` matches credentials, not prose. Both precedents wrote a routing rule into their `AGENTS.md` for their own sensitive class; none was approved here.
 - **Four citations of CDP drivers do not resolve for a public reader**, the drivers living in the ignored `.agents/screenshots/` (`AGENTS.md`, `DESIGN-GT-FIT.md`, `PLAN.md`).
 - **The captures `DESIGN-COLLAB-COMMENTS.md` names under `.claude/screenshots/threads-stair*`** were no longer on disk at the move; the dated measurement keeps the former path as record.
