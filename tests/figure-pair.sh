@@ -1,21 +1,5 @@
 #!/usr/bin/env bash
 
-# Asserts that the light and dark figure pairing survives a real `quarto render`.
-# The Lua suite proves the filter pairs an Image handed to it; it cannot prove
-# the Image Quarto hands a post-quarto filter, inside a sub-captioned layout,
-# still carries a `src` the twin can be looked up from, nor that the pair keeps
-# one numbered figure and its cross-reference.
-# The probe is staged at the repo root because extension lookup does not walk
-# up out of `tests/` in the absence of a `_quarto.yml`.
-# Quarto runs pandoc from the document's own directory, so a twin looked up
-# against the cwd passes here too: only the Lua suite tells the two apart.
-# That staging also puts the document at the project root, where a path relative
-# to the root and one relative to the document are the same path. A second
-# scenario stages a throwaway project with the document one level down and the
-# figure written relative to the root, the shape of a project that renders with
-# `execute-dir: project`, which the first scenario cannot tell from a document at
-# the root.
-
 set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
@@ -33,9 +17,6 @@ trap cleanup EXIT
 
 cp -- "$probe" "$staged"
 
-# The render output goes to a log rather than to the terminal, and `--quiet` is
-# not passed: under that flag a failing render prints nothing at all, and a Lua
-# error raised late in a filter prints an ERROR line while still exiting 0.
 if ! quarto render "$staged" --to hebstr-doc-html >"$render_log" 2>&1; then
   cat -- "$render_log" >&2
   printf 'FAIL  the probe did not render\n' >&2
@@ -73,7 +54,7 @@ assert_count '<img [^>]*data-ref-parent="fig-two"' 4 'the sub-captioned layout k
 
 mkdir -p -- "${project}/sub" "${project}/out"
 ln -s -- ../_extensions "${project}/_extensions"
-cp -- "${repo_root}"/tests/fixtures/figure-pair/a-light.svg "${repo_root}"/tests/fixtures/figure-pair/a-dark.svg "${project}/out/"
+cp -- "$repo_root"/tests/fixtures/figure-pair/a-light.svg "$repo_root"/tests/fixtures/figure-pair/a-dark.svg "${project}/out/"
 printf 'project:\n  type: default\n  execute-dir: project\n' >"${project}/_quarto.yml"
 printf 'resource-path:\n  - ..\n' >"${project}/sub/_metadata.yml"
 cp -- "$project_probe" "${project}/sub/probe.qmd"

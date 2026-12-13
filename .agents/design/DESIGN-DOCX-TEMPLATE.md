@@ -259,6 +259,19 @@ One finding was refuted rather than noted: the `len(CALLOUT_FLOW)` in the succes
 
 **The unit of the callout icon was wrong in three places and is corrected**: 152400 EMU a side is 16 px, which is 12 pt, Quarto scaling the pixel size by `dpi/96` and Pandoc dividing it back, so the extent is dpi-invariant.
 
+## What the probe's conditions rest on
+
+Two shapes of the probe are read in its source rather than in the render, because no output-side condition can read their removal as a probe change.
+A flattened layout row and two ordinary body-level figures render alike, which is what `docx-layout-flatten.lua` is for and what cost `tests/docx-cell.sh` its own coverage once ([PLAN-DEFERRED.md](../plan/PLAN-DEFERRED.md), row of 2026-09-16).
+An identifier dropped from a callout flattens it, which the exempted-callout condition would report as a guard that no longer holds, the opposite diagnosis.
+
+Both branches of Quarto's callout renderer wrap the callout in a table whose left border is 3 pt (`w:sz` 24), and the simple branch puts the type icon in the body at 152400 EMU a side; no figure of the probe has either measure.
+Exactly one of each is owed, by the callout the identifier guard exempts, and that count keeps an upstream change to either value from satisfying the two conditions.
+The title and body conditions of `CALLOUT_FLOW` close the rest: without them, every callout condition before them passes on a probe that lost its flattened callouts, and without the body entries a flatten that dropped the callout's content passes too.
+
+The caption pairing walks the body flow from each caption in both directions and stops at a float bookmark, which bounds what a caption may pair with.
+A caption met on the way belongs to another float, and the one closing a panel float is the caption of the group, which no single image sits beside: hence the `None` image of « Panel caption » in `EXPECTED`.
+
 ## Hors périmètre
 
 - La reproduction pixel du thème HTML. Word n'a ni SCSS ni mode sombre ; l'objectif est la cohérence typographique, pas l'identité.

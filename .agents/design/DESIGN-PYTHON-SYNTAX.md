@@ -151,7 +151,8 @@ It stays the cheaper answer should the question ever reopen: selectors written d
 
 ## The probe's canaries are the tokens pandoc's own definition cannot emit
 
-`tests/python-syntax-tokens.sh` and its comments hold the conditions, the silent takeover they watch and why the probe is staged at the root.
+`tests/python-syntax-tokens.sh` holds the conditions; the silent takeover they watch is in `AGENTS.md` « Syntax definitions », why the probe renders instead of calling `quarto pandoc` in its « Validation », and why it is staged at the root in DESIGN-DOCS-SITE.md.
+Its token conditions, like those of `tests/r-syntax-tokens.sh`, match a prefix of the span rather than a whole span: skylighting merges adjacent characters sharing a class, so a closing `))` arrives as one span (measured on 2026-12-13).
 `.pp` on a bare `KeyError` is **not** a takeover condition, upstream mapping its own `Exceptions` item to `dsPreprocessor` too, and neither is `.bu` on a bare `len`.
 The absence of `.op` on `->`, the twenty-first takeover condition although the test lists it among the `assert no` lines, reddens only against the commit before the previous one, the pass in between having carried the arrow on `.do`: an `assert no` checked against the wrong baseline passes by construction.
 The documented fallback, if the takeover ever happens, is the rename-plus-filter route `r.xml` already pays for.

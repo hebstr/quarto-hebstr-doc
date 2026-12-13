@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
 
-# Asserts that the `anx` crossref type survives a real `quarto render`.
-# The Lua suite proves the filter retypes a float handed to it; it cannot prove
-# the float ever reaches the filter. Two upstream behaviours stand in between,
-# both undocumented: the knitr engine builds a float only from a label matching
-# ^#?(fig|tbl)-, which is why the carrier prefix exists, and the FloatRefTarget
-# node is mutable at pre-quarto and nowhere later.
-# The probe is staged at the repo root because extension lookup does not walk
-# up out of `tests/` in the absence of a `_quarto.yml`.
-
 set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
@@ -24,9 +15,6 @@ trap cleanup EXIT
 
 cp -- "$probe" "$staged"
 
-# The render output goes to a log rather than to the terminal, and `--quiet` is
-# not passed: under that flag a failing render prints nothing at all, and a Lua
-# error raised late in a filter prints an ERROR line while still exiting 0.
 if ! quarto render "$staged" --to hebstr-doc-html >"$render_log" 2>&1; then
   cat -- "$render_log" >&2
   printf 'FAIL  the probe did not render\n' >&2
@@ -43,9 +31,6 @@ render_failures=0
 source_checks=0
 source_failures=0
 
-# A fourth argument reads the staged source instead of the rendered output.
-# The two groups are counted apart so the epilogue can tell a probe that no
-# longer carries the shape asserted from a property of the render that moved.
 assert() {
   local mode=$1 needle=$2 why=$3 file=${4:-$rendered} found
   if [ "$file" = "$rendered" ]; then
@@ -71,8 +56,6 @@ assert() {
   fi
 }
 
-# A count rather than a presence, where one of the three annexes answering is
-# what a lost filter looks like: the hand-written form needs no filter at all.
 assert_count() {
   local needle=$1 want=$2 why=$3 got
   render_checks=$((render_checks + 1))
@@ -85,7 +68,6 @@ assert_count() {
   fi
 }
 
-# Quarto joins the caption prefix to the number with a non-breaking space.
 nbsp=$'\U000000a0'
 
 assert yes '#| label: tbl-anx-demo' 'the probe still authors its table annexe on a tbl- carrier' "$staged"

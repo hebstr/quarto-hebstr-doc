@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
 
-# Asserts the R token classes the bundled syntax definition exists to produce.
-# It has to go through a real `quarto render`: the definition only prevails
-# because Quarto appends its own copy after the document's and that list is
-# last-wins, an ordering repeated `--syntax-definition` flags invert, so a
-# `quarto pandoc` spike passes whatever the render does.
-# The probe is staged at the repo root because extension lookup does not walk
-# up out of `tests/` in the absence of a `_quarto.yml`.
-
 set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
@@ -23,9 +15,6 @@ trap cleanup EXIT
 
 cp -- "$probe" "$staged"
 
-# The render output goes to a log rather than to the terminal, and `--quiet` is
-# not passed: under that flag a failing render prints nothing at all, and a Lua
-# error raised late in a filter prints an ERROR line while still exiting 0.
 if ! quarto render "$staged" --to hebstr-doc-html >"$render_log" 2>&1; then
   cat -- "$render_log" >&2
   printf 'FAIL  the probe did not render\n' >&2
@@ -42,8 +31,6 @@ render_failures=0
 source_checks=0
 source_failures=0
 
-# Prefix match rather than a full span: skylighting merges adjacent characters
-# that share a class, so a closing `))` arrives as one span.
 assert_token() {
   local class=$1 text=$2 why=$3
   render_checks=$((render_checks + 1))
@@ -55,9 +42,6 @@ assert_token() {
   fi
 }
 
-# A fourth argument reads the staged source instead of the rendered output.
-# The two groups are counted apart so the epilogue can tell a probe that no
-# longer carries the shape asserted from a rule of the definition that moved.
 assert() {
   local mode=$1 needle=$2 why=$3 file=${4:-$rendered} found
   if [ "$file" = "$rendered" ]; then
