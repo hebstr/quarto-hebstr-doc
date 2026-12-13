@@ -57,6 +57,9 @@ jobs:
       - name: Python syntax token assertions
         run: bash tests/python-syntax-tokens.sh
 
+      - name: Code window assertions
+        run: bash tests/code-window.sh
+
       - name: Annexe float assertions
         run: bash tests/anx-float.sh
 

@@ -17,6 +17,9 @@ local function make_quarto(opts)
       end,
     },
     project = { directory = opts.project_dir },
+    DecoratedCodeBlock = function(node)
+      return pandoc.Div({ node.code_block }, pandoc.Attr("", { "decorated-code-block" }, { filename = node.filename }))
+    end,
     utils = {
       as_inlines = function(obj)
         local t = pandoc.utils.type(obj)

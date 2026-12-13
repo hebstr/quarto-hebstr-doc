@@ -5,6 +5,14 @@ local FILTER = "_extensions/hebstr-doc/filters/add-code-files.lua"
 
 local HTML = { formats = { ["html:js"] = true } }
 
+local function code_of(div)
+  local block = div.content[1]
+  while block.t == "Div" do
+    block = block.content[1]
+  end
+  return block
+end
+
 TestAddCodeFiles = {}
 
 function TestAddCodeFiles:test_reads_file_into_codeblock()
@@ -12,7 +20,7 @@ function TestAddCodeFiles:test_reads_file_into_codeblock()
   local div = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({}))
   lu.assertEquals(div.t, "Div")
   lu.assertEquals(div.attributes["code-filename"], "tests/fixtures/hello.R")
-  local cb = div.content[1]
+  local cb = code_of(div)
   lu.assertEquals(cb.t, "CodeBlock")
   lu.assertStrContains(cb.text, "x <- 1")
   lu.assertTrue(cb.classes:includes("r"))
@@ -33,28 +41,38 @@ end
 
 function TestAddCodeFiles:test_the_code_window_contract_rides_on_the_codeblock()
   local sc = support.load_shortcode(FILTER, HTML)
-  local cb = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({})).content[1]
+  local cb = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({})))
   lu.assertTrue(cb.classes:includes("cw-auto"))
   lu.assertTrue(cb.classes:includes("number-lines"))
   lu.assertEquals(cb.attributes.filename, "r")
 end
 
+function TestAddCodeFiles:test_a_labelled_block_is_wrapped_in_its_window_node()
+  local sc = support.load_shortcode(FILTER, HTML)
+  local window = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({})).content[1]
+  lu.assertTrue(window.classes:includes("decorated-code-block"))
+  lu.assertEquals(window.attributes.filename, "r")
+  lu.assertEquals(window.content[1].t, "CodeBlock")
+  local bare = sc["script"](support.args("tests/fixtures/icons/main.rs"), support.kwargs({})).content[1]
+  lu.assertEquals(bare.t, "CodeBlock")
+end
+
 function TestAddCodeFiles:test_start_from_follows_the_lower_bound_only()
   local sc = support.load_shortcode(FILTER, HTML)
-  local lower = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "2-" })).content[1]
+  local lower = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "2-" })))
   lu.assertEquals(lower.attributes.startFrom, "2")
   lu.assertEquals(lower.text, "y <- 2\nz <- 3\n")
-  local upper = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "-2" })).content[1]
+  local upper = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "-2" })))
   lu.assertNil(upper.attributes.startFrom)
   lu.assertEquals(upper.text, "x <- 1\ny <- 2\n")
 end
 
 function TestAddCodeFiles:test_a_start_below_one_is_clamped_and_warned()
   local sc = support.load_shortcode(FILTER, HTML)
-  local cb = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "0-2" })).content[1]
+  local cb = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "0-2" })))
   lu.assertEquals(cb.attributes.startFrom, "1")
   lu.assertStrContains(table.concat(support.warnings, "\n"), "lines starts before line 1")
-  local padded = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "01-02" })).content[1]
+  local padded = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "01-02" })))
   lu.assertEquals(padded.attributes.startFrom, "1")
 end
 
@@ -71,10 +89,10 @@ end
 
 function TestAddCodeFiles:test_lang_overrides_the_extension_and_an_unknown_one_emits_none()
   local sc = support.load_shortcode(FILTER, HTML)
-  local forced = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lang = "python" })).content[1]
+  local forced = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lang = "python" })))
   lu.assertEquals(forced.classes[1], "python")
   lu.assertEquals(forced.attributes.filename, "python")
-  local bare = sc["script"](support.args("tests/fixtures/icons/main.rs"), support.kwargs({})).content[1]
+  local bare = code_of(sc["script"](support.args("tests/fixtures/icons/main.rs"), support.kwargs({})))
   lu.assertEquals(bare.classes[1], "cell-code")
   lu.assertNil(bare.attributes.filename)
 end
@@ -87,7 +105,7 @@ end
 function TestAddCodeFiles:test_log_and_txt_extensions_set_the_header_label()
   local sc = support.load_shortcode(FILTER, HTML)
   for path, lang in pairs({ ["tests/fixtures/run.log"] = "log", ["tests/fixtures/indented.txt"] = "txt" }) do
-    local cb = sc["script"](support.args(path), support.kwargs({})).content[1]
+    local cb = code_of(sc["script"](support.args(path), support.kwargs({})))
     lu.assertEquals(cb.classes[1], lang)
     lu.assertEquals(cb.attributes.filename, lang)
   end
@@ -96,7 +114,7 @@ end
 function TestAddCodeFiles:test_lines_range_selects_a_slice()
   local sc = support.load_shortcode(FILTER, HTML)
   local div = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "2-2" }))
-  local cb = div.content[1]
+  local cb = code_of(div)
   lu.assertStrContains(cb.text, "y <- 2")
   lu.assertNotStrContains(cb.text, "x <- 1")
   lu.assertNotStrContains(cb.text, "z <- 3")
@@ -104,7 +122,7 @@ end
 
 function TestAddCodeFiles:test_a_bare_number_selects_that_line_alone()
   local sc = support.load_shortcode(FILTER, HTML)
-  local cb = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "2" })).content[1]
+  local cb = code_of(sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "2" })))
   lu.assertEquals(cb.text, "y <- 2\n")
   lu.assertEquals(cb.attributes.startFrom, "2")
   lu.assertEquals(#support.warnings, 0)
@@ -114,14 +132,14 @@ function TestAddCodeFiles:test_lines_out_of_range_warns_on_the_empty_block()
   for _, spec in ipairs({ "99-", "5-9", "-0" }) do
     local sc = support.load_shortcode(FILTER, HTML)
     local div = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = spec }))
-    lu.assertEquals(div.content[1].text, "")
+    lu.assertEquals(code_of(div).text, "")
     lu.assertStrContains(table.concat(support.warnings, "\n"), "lines selects nothing")
   end
 end
 
 function TestAddCodeFiles:test_an_empty_file_read_whole_does_not_warn()
   local sc = support.load_shortcode(FILTER, HTML)
-  local cb = sc["script"](support.args("tests/fixtures/icons/main.rs"), support.kwargs({})).content[1]
+  local cb = code_of(sc["script"](support.args("tests/fixtures/icons/main.rs"), support.kwargs({})))
   lu.assertEquals(cb.text, "")
   lu.assertNotStrContains(table.concat(support.warnings, "\n"), "lines selects nothing")
 end
@@ -129,7 +147,7 @@ end
 function TestAddCodeFiles:test_dedent_strips_leading_spaces_only()
   local sc = support.load_shortcode(FILTER, HTML)
   local div = sc["script"](support.args("tests/fixtures/indented.txt"), support.kwargs({ dedent = "4" }))
-  local cb = div.content[1]
+  local cb = code_of(div)
   lu.assertStrContains(cb.text, "four spaces")
   lu.assertNotStrContains(cb.text, "    four spaces")
   lu.assertStrContains(cb.text, "two spaces")
@@ -140,7 +158,7 @@ end
 function TestAddCodeFiles:test_dedent_absent_preserves_indentation()
   local sc = support.load_shortcode(FILTER, HTML)
   local div = sc["script"](support.args("tests/fixtures/indented.txt"), support.kwargs({}))
-  local cb = div.content[1]
+  local cb = code_of(div)
   lu.assertStrContains(cb.text, "    four spaces")
   lu.assertStrContains(cb.text, "  two spaces")
 end
@@ -156,39 +174,39 @@ end
 function TestAddCodeFiles:test_numbers_accepts_boolean_spellings()
   local sc = support.load_shortcode(FILTER, HTML)
   local off = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ numbers = "NO" }))
-  lu.assertFalse(off.content[1].classes:includes("number-lines"))
+  lu.assertFalse(code_of(off).classes:includes("number-lines"))
   local on = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ numbers = "on" }))
-  lu.assertTrue(on.content[1].classes:includes("number-lines"))
+  lu.assertTrue(code_of(on).classes:includes("number-lines"))
   lu.assertEquals(#support.warnings, 0)
 end
 
 function TestAddCodeFiles:test_numbers_non_boolean_warns_and_falls_back()
   local sc = support.load_shortcode(FILTER, HTML)
   local div = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ numbers = "wobble" }))
-  lu.assertTrue(div.content[1].classes:includes("number-lines"))
+  lu.assertTrue(code_of(div).classes:includes("number-lines"))
   lu.assertStrContains(table.concat(support.warnings, "\n"), "numbers is not a boolean")
 end
 
 function TestAddCodeFiles:test_lines_not_a_range_warns_and_reads_whole_file()
   local sc = support.load_shortcode(FILTER, HTML)
   local div = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "two" }))
-  lu.assertStrContains(div.content[1].text, "x <- 1")
-  lu.assertStrContains(div.content[1].text, "z <- 3")
+  lu.assertStrContains(code_of(div).text, "x <- 1")
+  lu.assertStrContains(code_of(div).text, "z <- 3")
   lu.assertStrContains(table.concat(support.warnings, "\n"), "lines is not a range")
 end
 
 function TestAddCodeFiles:test_lines_reversed_range_warns_and_reads_whole_file()
   local sc = support.load_shortcode(FILTER, HTML)
   local div = sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({ lines = "3-1" }))
-  lu.assertStrContains(div.content[1].text, "x <- 1")
-  lu.assertStrContains(div.content[1].text, "z <- 3")
+  lu.assertStrContains(code_of(div).text, "x <- 1")
+  lu.assertStrContains(code_of(div).text, "z <- 3")
   lu.assertStrContains(table.concat(support.warnings, "\n"), "lines ends before it starts")
 end
 
 function TestAddCodeFiles:test_dedent_non_numeric_warns_and_is_ignored()
   local sc = support.load_shortcode(FILTER, HTML)
   local div = sc["script"](support.args("tests/fixtures/indented.txt"), support.kwargs({ dedent = "lots" }))
-  lu.assertStrContains(div.content[1].text, "    four spaces")
+  lu.assertStrContains(code_of(div).text, "    four spaces")
   lu.assertStrContains(table.concat(support.warnings, "\n"), "dedent is not a whole number of spaces")
 end
 
@@ -196,8 +214,8 @@ function TestAddCodeFiles:test_dedent_negative_or_fractional_warns_and_is_ignore
   for _, spec in ipairs({ "-3", "2.5" }) do
     local sc = support.load_shortcode(FILTER, HTML)
     local div = sc["script"](support.args("tests/fixtures/indented.txt"), support.kwargs({ dedent = spec }))
-    lu.assertStrContains(div.content[1].text, "    four spaces")
-    lu.assertStrContains(div.content[1].text, "# a b c")
+    lu.assertStrContains(code_of(div).text, "    four spaces")
+    lu.assertStrContains(code_of(div).text, "# a b c")
     lu.assertStrContains(table.concat(support.warnings, "\n"), "whole number of spaces, ignoring: " .. spec)
   end
 end

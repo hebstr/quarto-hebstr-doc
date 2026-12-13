@@ -2,7 +2,7 @@ title: hebstr-doc
 description: "A multi-format Quarto theme (HTML, DOCX)"
 author: hebstr
 version: 1.14.0
-quarto-required: ">=1.9.36"
+quarto-required: ">=1.10.19"
 contributes:
   shortcodes:
     - filters/add-code-files.lua
@@ -92,6 +92,10 @@ contributes:
           path: filters/r-syntax.lua
         - at: post-quarto
           path: filters/figure-pair.lua
+        - at: post-render
+          path: _extensions/mcanouil/code-window/post-render.lua
+        - at: post-render
+          path: filters/code-fold-window.lua
       extensions:
         code-window:
           enabled: true

@@ -7,7 +7,7 @@ Moved out of `AGENTS.md` on 2026-12-13, which keeps the rules; the values are re
 
 - The rail lives in the 4.5 rem left page gutter of the grid (`$grid-page-gutter-start` and `-end`), which leave the body gutters at `gutter-width`'s 3 rem: a wider rail means a wider page gutter, which narrows the text column (the title card goes from 856 to 808 px at 1440 px, measured).
 - `sidebar-width` is not that column: a standalone document has no docked sidebar and the grid reserves only 14 % of it on each side.
-- The script adds `aria-label` to the toggle only when Quarto gives none, which is the case at the `quarto-required` floor 1.9.36 (a bare link) and not on 1.11.
+- The script adds `aria-label` to the toggle only when Quarto gives none, which was the case at the former `quarto-required` floor 1.9.36 (a bare link) and is not on 1.11; the 1.10.19 floor of 2026-12-14 is unmeasured.
   Quarto 1.11's emptied `.quarto-color-scheme-toggle-container` is `hidden` while the toggle sits in the rail: an empty banner otherwise.
 - The Word and PDF icons are keyed Font Awesome glyphs from the shipped solid font, to match the toggle; any other `format-links` icon stays Bootstrap Icons.
 - Below 768 px the toggle and the links sit inside the right padding of the title card, with no margin of their own: the page gutters shrink there to 1 rem, so a gutter change moves both `right` values with it.

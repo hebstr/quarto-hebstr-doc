@@ -20,7 +20,7 @@
   - Phone fixes of 2026-11-19 (long URLs: `scrollWidth` 1247 px at 420 px before; filetree scroll): measured at 420 px, the tree also at 320 px, depth-2 tree only; Firefox and Safari not run; no probe covers either.
   - Open: the floating toggle of a page with Quarto's own sidebar, at 768 px and above, keeps Quarto's text colour (unmeasured).
   - Noted by the walkthrough of 2026-11-16, left as is: the format list has no accessible name (`h2` hidden), each link naming itself and the rail now being a region.
-  - Open: Quarto 1.9.36 is not rendered here (1.11.9 only), the `home.container` guard being a no-op there by construction; a website page with a sidebar and no navbar is unmeasured; no probe covers the rail.
+  - Open: a website page with a sidebar and no navbar is unmeasured; no probe covers the rail.
 - [x] Wide screens scale instead of centring (2026-11-14): `theme-base.scss` sets `html { zoom: calc(100vw / 1440px) }` from 1440 px up, 1440 px being where the px grid (`body-width` 1000 + `margin-width` 450 + gutters) saturated, 1438 px measured; `CHANGELOG.md` records it.
   - The grid then moved the same day to `sidebar-width` 0, `body-width` 950, `margin-width` 500 and page gutters of 4.5 rem; the saturating width is now near 1488 px (computed, not measured), so the zoom keeps the CSS viewport at 1440 px and the text column stays compressed, with no bands.
   - Rejected: the grid in `rem` with a vw-scaled root, Quarto hardcodes `- 50px` in about twenty grid variables and Sass refuses `px` and `rem` together.
@@ -105,7 +105,7 @@
 
 ### Shortcodes and dependencies
 
-- **`{{< script path >}}` is autonomous**: it reads the file and emits the final CodeBlock. A post-quarto Div filter was tested and abandoned, Quarto not sending shortcode-produced Divs back through the filter chain. Details: `CLAUDE.md` at `b28c41a`.
+- **`{{< script path >}}` is autonomous**: it reads the file and emits the final code block, wrapped in its window node when it has a language. A post-quarto Div filter was tested and abandoned, Quarto not sending shortcode-produced Divs back through the filter chain. Details: `CLAUDE.md` at `b28c41a`.
 - **`{{< script >}}` outputs only in HTML** (2026-09-10): an `is_format("html:js")` guard opens the handler.
   - Rejected: wrapping the output in a `.content-visible when-format="html"` Div. It still reads the file and registers the JS everywhere, adds a Div level the code-window contract must cross, and depends on an unfixed order between Quarto's conditional filter and the extension's pre-quarto filters.
   - Rejected: asking the consumer to wrap the call, which touches the document.
@@ -117,7 +117,10 @@
 - **code-window moved from 1.1.5 to 1.5.1** (2026-09-23): upstream behaviours accepted, except the cell-output look. `.cell-output > pre` keeps its dark ground, and the `default`-titled window on a merged output is accepted.
   - Mechanisms, the measurement behind the acceptance and the per-chunk way out (`collapse: false`): `CLAUDE.md` at `b28c41a`, section « SCSS architecture ».
   - Rejected: staying on 1.1.5, which keeps the fictitious `default` language glued to outputs; hand-copying the clone, which leaves the `--embed` precedent.
-  - Fragile hypothesis: the `cw-auto` plus `filename` contract `{{< script >}}` depends on. Three tests assert this side since 2026-10-29; the code-window side is untested (RECO-SHORTCODES-EXTRACTION.md « Why `script` stays »).
+  - Fragile hypothesis: the `cw-auto` contract `{{< script >}}` depends on. It broke silently at 1.9.1 (2026-12-14) and `tests/code-window.sh` now renders both sides (DESIGN-CODE-WINDOW.md).
+- **code-window moved from 1.5.1 to 1.11.0** (2026-12-14): Quarto 1.10.19 becomes the minimum, `post-render.lua` is wired, the `script` shortcode builds its own window and `filters/code-fold-window.lua` lifts `code-fold` out of the window; on `example.qmd` the 15 windows keep the computed styles of 1.5.1 and three element captures are pixel-identical.
+  - Measurements, the three adaptations and what stays open: DESIGN-CODE-WINDOW.md.
+  - Open: Quarto 1.10.19 itself is not rendered here (1.11.9 only).
 - **Naming**: the `-doc` suffix leaves room for other `hebstr-*` extensions (rename from `quarto-hebstr` done 2026-04-28).
 - **`fonts/register.R` stays out of the README** (2026-08-01): the user sources it from their own consumers. Do not reintroduce it as a fix for an oversight.
   - The removed passage published `source(Sys.glob(c(...))[1])`: an unmatched glob gives `character(0)`, `[1]` gives `NA`, and `source(NA)` fails at every R session. Any rewrite keeps an `if (length(found))`.

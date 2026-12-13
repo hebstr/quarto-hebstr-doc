@@ -43,7 +43,7 @@ Steps, once the reading mode is chosen:
 - [ ] Target the callouts' `color-mix` model first. Code-chrome contrast is closed ([PLAN.md](PLAN.md) « Accessibility audit »).
 - [ ] Fix, then report the result in [PLAN.md](PLAN.md).
 
-Introduced in Quarto 1.8; `quarto-required` is already `>=1.9.36`, no raise needed.
+Introduced in Quarto 1.8; `quarto-required` is already `>=1.10.19`, no raise needed.
 Doc: https://quarto.org/docs/output-formats/html-accessibility.html
 
 ### 2. `respect-user-color-scheme`

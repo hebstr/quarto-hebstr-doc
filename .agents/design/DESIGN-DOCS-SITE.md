@@ -71,7 +71,7 @@ Its `_extension.yml` contributes `project: type: website` with an `output-dir`, 
 
 Rejected because it answers the task by replacing the theme.
 Rendered by `atelier-html`, the site stops being the theme's own demonstration and the eight `$navbar-*`, `$sidebar-*` and `$footer-*` variables stay unreachable, its `html/chrome.scss` setting `$navbar-bg`, `$navbar-fg`, `$footer-bg` and `$footer-fg` from a layer Quarto evaluates first, as its own manifest says in a comment.
-Two collisions sit behind that: it embeds its own `code-window` where hebstr-doc embeds 1.5.1, and its README states that two copies both run, and its floor of 1.11.9 would raise the repository's CI floor while leaving the published extension's `>=1.9.36` alone.
+Two collisions sit behind that: it embeds its own `code-window` where hebstr-doc embedded 1.5.1 at the time, and its README states that two copies both run, and its floor of 1.11.9 would raise the repository's CI floor while leaving the published extension's `>=1.10.19` alone.
 
 The hybrid was measured rather than argued, on a throwaway project type contributing a `format:` key: a `format:` written in the project's own `_quarto.yml` overrides the one the type contributes, `quarto inspect` answering `formats: ['hebstr-doc-html']`, the type's `website:` block still applying and its `formats:` block being dropped whole, the probe's own `toc-title` never reaching the page.
 So the hybrid buys the `website:` defaults alone, around twenty lines of configuration the site writes anyway, and buys none of atelier's theme, scripts, filters or embedded extensions.

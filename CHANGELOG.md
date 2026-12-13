@@ -5,6 +5,10 @@ The project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## Unreleased
 
+### Breaking Changes
+
+- build: Require Quarto 1.10.19 or later.
+
 ### New Features
 
 - feat: Set the DOCX title in 24 pt and the subtitle in 20 pt, so the title block takes less room.
@@ -16,6 +20,10 @@ The project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - fix: Style the colour toggle of a phone like the desktop rail's, so it stays visible on the dark scheme.
 - fix: Wrap long URLs in links, references and notes at the column edge, so a long link no longer widens the page on a phone.
 - fix: Keep each file tree entry on one line on a phone and scroll the tree sideways like a code block, so descriptions no longer wrap.
+
+### Refactoring
+
+- build: Update the embedded `code-window` extension from 1.5.1 to 1.11.0, which builds code windows at render, so the page no longer shifts as it loads.
 
 ## 1.14.0 (2026-11-18)
 

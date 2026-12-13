@@ -17,7 +17,7 @@ The 20 candidate icons, `python`, `r`, `lua`, `console`, `javascript`, `yaml`, `
 ## The rule keys on `:has()` because the filter route buys only the bytes
 
 The hypothesis the design opened on, an inline custom property on the `[data-filename]` wrapper cascading into the bar, is false, measured on a real render and a `--dump-dom` pass of the same page on 2026-11-07.
-Server-side an auto block is `div.code-copy-outer-scaffold > div.sourceCode[data-filename] > pre.cw-auto`, with no title bar at all; code-window's injected script then inserts `div.code-with-filename` where the scaffold stood and moves the scaffold inside it, so `[data-filename]` ends up a **descendant** of that wrapper and a sibling subtree of the bar, never an ancestor of the `<strong>`.
+Under code-window 1.5.1, server-side an auto block is `div.code-copy-outer-scaffold > div.sourceCode[data-filename] > pre.cw-auto`, with no title bar at all; code-window's injected script then inserts `div.code-with-filename` where the scaffold stood and moves the scaffold inside it, so `[data-filename]` ends up a **descendant** of that wrapper and a sibling subtree of the bar, never an ancestor of the `<strong>`.
 
 `:has()` reaches across that sibling subtree, verified by `getComputedStyle` on a static replica of the post-JS DOM: both `.code-with-filename.code-window-auto:has([data-filename="python"]) .code-with-filename-file pre strong::before` and the `> .code-copy-outer-scaffold >` child form resolve their `content` and their `background-image`.
 So the keying needs no Lua, and a filter wrapping each block in a Div would exist only to deliver a URL a stylesheet can already name.
@@ -27,8 +27,9 @@ The selector weighs (0,4,3) against the (0,3,3) of code-window's own `strong` ru
 
 The rule matches only while Pandoc writes a CodeBlock's `filename` attribute as `data-filename` on the `div.sourceCode`, and code-window labels the wrapper of an auto-labelled block `code-window-auto`.
 Both are measured as installed, quarto 1.11.9 and the embedded code-window 1.5.1 (`version:` of its `_extension.yml`).
+Re-measured on code-window 1.11.0 (2026-12-14): the wrapper is built at render and its `post-render.lua` sets `code-window-auto`, `[data-filename]` still sits inside the wrapper beside the bar, and the icons render pixel-identical (DESIGN-CODE-WINDOW.md).
 If either moves, every rule of the file stops matching at once and every bar returns to the uppercase word it carries today, silently.
-Nothing in the luaunit suite or in the seven render probes would see it; the backlog's visual non-regression item is what would.
+Since 2026-12-14 `tests/code-window.sh` asserts the `code-window-auto` half; nothing watches the `data-filename` half; the backlog's visual non-regression item is what would.
 
 ## The icon prefixes the label rather than replacing it
 

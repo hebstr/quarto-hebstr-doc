@@ -1,0 +1,12 @@
+---
+title: Code window probe
+format: hebstr-doc-html
+---
+
+The fence below is not an executable chunk, so this probe renders without R.
+
+```sql
+SELECT 1;
+```
+
+{{< script hello.R >}}

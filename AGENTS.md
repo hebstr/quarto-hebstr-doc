@@ -102,7 +102,7 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
 ## Shortcodes
 
 - `{{< script >}}` is HTML-only through a `is_format("html:js")` guard that returns before the file read.
-  Its contract with code-window (`cw-auto`, `filename`) is undocumented upstream.
+  It builds its own window node (`quarto.DecoratedCodeBlock`), Quarto making windows before shortcodes run, and keeps `cw-auto` for code-window's `post-render.lua`: that contract is undocumented upstream.
 - `filetree.yml` is the only config source: Pandoc mangles Lua patterns in metadata.
 - `annotations` is project-relative (lexical check), `root` is unconstrained by design.
 - Every `ul` and `li` the filetree emits keeps its `role`: WebKit drops the list roles under `list-style: none`.
@@ -144,3 +144,5 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
 - The workflows' actions move up as one block, after reading the release notes of every major crossed, never by a bare tag bump: `upload-artifact` has a history of breaking majors, and `upload-pages-artifact` and `deploy-pages` drive the public demo.
 - The embedded code-window has no local patch: `quarto update --embed hebstr-doc mcanouil/quarto-code-window@<tag>`.
   Pin a tag and check `main.lua` still exists upstream.
+  hebstr-doc wires its filters by hand: diff the upstream `contributes.filters` against the html block of `_extension.yml` at each update.
+  `filters/code-fold-window.lua` moves Quarto's `code-fold` back outside the window, which upstream wraps it in (`DESIGN-CODE-WINDOW.md`).

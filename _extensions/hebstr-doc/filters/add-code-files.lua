@@ -240,6 +240,9 @@ return {
     end
 
     local code = pandoc.CodeBlock(content, pandoc.Attr("", classes, cb_attrs))
+    if lang ~= "" then
+      code = quarto.DecoratedCodeBlock({ filename = lang, code_block = code })
+    end
 
     return pandoc.Div({ code }, pandoc.Attr("", {}, { ["code-filename"] = filename }))
   end,
