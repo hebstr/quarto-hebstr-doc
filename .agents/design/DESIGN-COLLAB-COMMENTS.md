@@ -320,6 +320,15 @@ Those last two also settle which guard does the work, measured the same day: wit
 - A bare `www.` token is left as text, pandoc autolinking only a URI carrying a scheme. Zero occurrence in the store, so no rule is specified for it.
 - The field is emitted in a reply's body and in a tracked-change body too, every text path going through `literal_inlines`. Uniform by construction rather than by decision, and no store entry carries a URL in either today.
 
+## The luaunit cases read their AST from one fixture source
+
+`tests/test_collab_comments.lua` writes one source, `LINES`, and derives both halves of a case from it: `range_of` computes the stored range from the selected text, so no offset is written by hand, and `block_of` reads the AST with `pandoc.read` from the fixture lines themselves, so the stored literal and the rendered inlines cannot drift apart (a bold line arrives as `Strong`, a citing line as `Cite`, a bullet line as a `BulletList`).
+The source holds no quotes: `pandoc.read` applies `smart`, and the one text view renders a `Quoted` without the quote characters, so a selection holding one would match nothing.
+The one line carrying a straight apostrophe is there for that divergence, which the three cases of the section on the apostrophe form are about.
+`verbatim_block` builds that line from `Str` and `Space` alone, the state a raw table block arrives in since `smart` never runs on it, so `test_both_forms_occurring_once_is_named_ambiguous` holds both forms in one document.
+Each case gets a temporary directory of its own in `run`, the filter reading the store and the source from disk by path: the cases differ by their store alone, and an isolated store cannot make another case's selection ambiguous.
+`text_without_markers` compares the rendered text with the marker bodies taken out, the one assertion where a rewrite splitting a `Str` on the wrong byte shows.
+
 ## The editor half is to be forked too, as a VSIX that no gallery carries
 
 Decision of 2026-10-31, approved in `/design` and **implemented the same day, its install then deferred**: the fork lives at `~/Documents/packages/collab-comments`, its own `.claude/PLAN.md` carrying its live state and its `.claude/DEFERRED.md` the upstream pull request, while each editor keeps loading upstream until the user calls the switch. It overturns « Patching the editor half » of the `## Rejected` list below, decided on 2026-10-24 on two grounds: a VSIX fork is a machine-local artefact no repository of the user's versions, and it recovers only 6 of the 11 never-imported points where a hand-written store entry recovers each of them. The coverage reading still holds and is no longer what decides; the first ground is answered by the fork becoming a repository of the user's like any other.

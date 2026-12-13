@@ -35,7 +35,6 @@ function TestDocxListStyle:test_a_loose_item_takes_the_list_style()
   lu.assertEquals(out.content[1][1].content[1].t, "Para")
 end
 
--- A tight item is a Plain, which Pandoc already writes in `Compact`.
 function TestDocxListStyle:test_a_tight_list_is_left_alone()
   lu.assertNil(docx().BulletList(pandoc.BulletList({ { plain("one") }, { plain("two") } })))
 end
@@ -49,14 +48,11 @@ function TestDocxListStyle:test_an_ordered_list_keeps_its_list_attributes()
   lu.assertEquals(out.listAttributes.delimiter, "Period")
 end
 
--- A multi-paragraph item is styled throughout, each paragraph being a Para.
 function TestDocxListStyle:test_every_paragraph_of_an_item_is_styled()
   local out = docx().BulletList(pandoc.BulletList({ { para("one"), para("still one") } }))
   lu.assertEquals(styles(out.content[1]), { "List Item", "List Item" })
 end
 
--- Anything but a Para keeps the style its own block carries: a nested list is
--- reached when the filter visits it, a code block has `Source Code`.
 function TestDocxListStyle:test_other_blocks_of_an_item_are_left_untouched()
   local nested = pandoc.BulletList({ { plain("inner") } })
   local out = docx().BulletList(pandoc.BulletList({ { plain("one"), nested, pandoc.CodeBlock("x <- 1") } }))

@@ -3,11 +3,6 @@ local support = require("support")
 
 local FILTER = "_extensions/hebstr-doc/filters/filetree.lua"
 
--- `annotations` defaults to `filetree.yml`, which the shortcode resolves against
--- the working directory : the repo's own production sidecar. Left unset, every
--- case below would read it, inherit its `highlight` and `paths`, and fill the
--- warning bucket with dead-key noise the asserts then sit on. Pointing at an
--- absent file exercises the same code path with nothing to inherit.
 local NO_SIDECAR = "tests/fixtures/no-sidecar.yml"
 
 local function kwargs(tbl)
@@ -331,9 +326,12 @@ function TestFiletree:test_icon_key_resolves_per_file_type()
     lu.assertStrContains(html, key .. '"')
   end
   lu.assertStrContains(html, "--ft-icon-open:url(")
-  -- The classes emit regardless of a readable icon ; this proves the SVGs are
-  -- vendored and the mapping names them correctly.
-  lu.assertNotStrContains(table.concat(support.warnings, "\n"), "icon not readable")
+  lu.assertNotStrContains(
+    table.concat(support.warnings, "\n"),
+    "icon not readable",
+    false,
+    "the ft-i classes emit without a readable SVG, so only this warning proves every mapped icon is vendored"
+  )
 end
 
 local function glob_html(sidecar)

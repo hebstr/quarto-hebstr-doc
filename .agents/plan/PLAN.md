@@ -60,7 +60,6 @@
   - `figure-pair.sh` leaves `figure-pair-probe.html` at the root after every run, green ones included: it reassigns `rendered` to the project render before the `EXIT` trap reads it (measured 2026-12-13).
   - DESIGN-RENDER-PROBES.md points to DESIGN-DOCS-SITE.md for the staging, a pointer this item moves.
   - Done when `git status --short --ignored` is identical before and after a run of every probe, that `.gitignore` block is gone, and each probe still fails against the mutation it guards.
-- [ ] Clear the comments of the Lua suite (`/unslop-comments`, part B of `tests/`): `tests/run.lua`, `tests/support.lua` and ten of the twelve `tests/test_*.lua` hold 160 candidates (2026-12-13); `tests/luaunit.lua` is vendored and stays as is.
 - [ ] Options schema `_schema.yml` (decided with the user on 2026-12-13, the extension being meant for other users in time), on the model of `mcanouil/quarto-code-window`, whose filter validates the options at render against a Quarto Wizard v2 schema.
   - The schema can describe options, shortcodes, formats, attributes, classes and projects; the two MIT validation modules already sit in the embedded code-window's `_vendor/`.
   - Owed: `/design`, which must first settle the « no consumer but its author » premise this intent reopens, in every record stating it: `AGENTS.md` « Release and git », DESIGN-FILETREE-PROFILES.md, the publishing ruling of RECO-SHORTCODES-EXTRACTION.md, the public-API passages of PLAN-FEAT.md, the install-route row of PLAN-DEFERRED.md, memory `feedback_review_severity_hebstr_doc`.

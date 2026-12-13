@@ -11,8 +11,6 @@ local function html()
   return support.load_filter(FILTER, { formats = { ["html:js"] = true, html = true } })
 end
 
--- The fields Quarto's Callout constructor stores on the node, which a handler
--- reads through quarto.utils: the title slot is nil on an untitled callout.
 local function callout(title, content, identifier)
   return {
     title = title,
@@ -63,8 +61,6 @@ function TestDocxCalloutFlatten:test_the_body_blocks_pass_through_untouched()
   lu.assertEquals(out[4], body[3])
 end
 
--- Flattening happens before the crossref filters, so a reference to a
--- flattened callout would render as `?@nte-x`.
 function TestDocxCalloutFlatten:test_a_callout_carrying_an_identifier_keeps_its_table()
   lu.assertNil(docx().Callout(callout(pandoc.Inlines({ pandoc.Str("T") }), nil, "nte-x")))
 end

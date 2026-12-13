@@ -115,6 +115,7 @@ Documenté le 2026-09-15 dans la section « Word output » de `README.md`, par u
 
 Decided with the user on 2026-10-24 (`/design`), as a new case rather than the reopening trigger named in "Ce qui ferait rouvrir" above, which is a `flextable` change.
 A post-quarto filter on the `docx:` block alone wraps each `Para` of each list item in a `custom-style` Div naming a new paragraph style `List Item`, `basedOn` `Compact` with the inter-item spacing restored to `Normal`'s 6 pt so the loose gap survives.
+Only a `Para` of an item is wrapped: a nested list is reached when the filter visits it in turn, and a code block carries its own `Source Code`.
 `Normal` gains nothing.
 `Bibliography` gains `w:sz 18` (9 pt) in the same build pass, the user's own call, no design owed: it is `basedOn` `Normal` and declares no size, so it rendered at the `docDefaults` 12 pt like the styleless items.
 

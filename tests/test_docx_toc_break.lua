@@ -31,7 +31,6 @@ function TestDocxTocBreak:test_the_body_follows_the_break_untouched()
   lu.assertEquals(out.blocks[2].t, "Header")
 end
 
--- Quarto leaves no `toc` key in the metadata, so the writer option is the signal.
 function TestDocxTocBreak:test_no_break_without_a_toc()
   lu.assertNil(run({ docx = true }, { table_of_contents = false }))
 end

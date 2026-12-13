@@ -43,7 +43,6 @@ function TestDocxLayoutFlatten:test_every_layout_key_goes()
   lu.assertEquals(out.attributes, pandoc.Attr().attributes)
 end
 
--- The Div survives the strip, so a class the author put on it keeps working.
 function TestDocxLayoutFlatten:test_the_div_keeps_its_identifier_classes_and_other_attributes()
   local out = docx().Div(row({ ["layout-ncol"] = "2", width = "70%" }, { "column-page" }, "shots"))
   lu.assertEquals(out.identifier, "shots")

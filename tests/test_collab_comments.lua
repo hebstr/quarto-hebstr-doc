@@ -3,12 +3,6 @@ local support = require("support")
 
 local FILTER = "_extensions/hebstr-doc/filters/collab-comments.lua"
 
--- The source the store anchors into. A case names the text it selects and the
--- harness derives the stored range from this table, so no offset is written by
--- hand. Quotes are kept out: pandoc.read applies `smart`, which would leave the
--- AST holding a character the source does not. The one line carrying a straight
--- apostrophe is there for exactly that divergence, which is what the three
--- apostrophe cases are about.
 local LINES = {
   "---",
   "title: Fixture",
@@ -57,18 +51,10 @@ local function range_of(selection)
   error("selection absent from the fixture source: " .. selection)
 end
 
--- The AST comes from reading the fixture line itself, so the rendered inlines
--- and the stored literal cannot drift apart: a bold line arrives as Strong, a
--- citing line as Cite, a bullet line as a BulletList. A range of lines arrives
--- as one block holding a SoftBreak at each join, which is the shape a selection
--- across a soft-wrapped sentence has to resolve against.
 local function block_of(number, last)
   return pandoc.read(table.concat(LINES, "\n", number, last or number), "markdown").blocks[1]
 end
 
--- The same line as the reader would leave it untouched, which is the state a
--- raw table block arrives in: `smart` never runs on it, so the straight
--- apostrophe survives into the rendered document beside its typographic twin.
 local function verbatim_block(number)
   local inlines = {}
   for word in LINES[number]:gmatch("%S+") do
@@ -107,9 +93,6 @@ local function write_file(path, text)
   handle:close()
 end
 
--- The store and the source are read from disk by path, so each case gets a
--- directory of its own rather than a committed fixture tree: the cases differ
--- by their store alone, and an isolated one cannot make another ambiguous.
 local function run(opts)
   return pandoc.system.with_temporary_directory("collab-comments", function(dir)
     local folder = dir
@@ -151,8 +134,6 @@ local function classes_at(inlines)
   return found
 end
 
--- The rendered text the reader sees, the marker bodies taken back out: a
--- rewrite that split a Str on the wrong byte shows up here and nowhere else.
 local function text_without_markers(block)
   local stripped = pandoc.Blocks({ block }):walk({
     Span = function(span)
@@ -165,8 +146,6 @@ local function text_without_markers(block)
   return pandoc.utils.stringify(stripped)
 end
 
--- The two markers of one range carry the same id, which is what pairs the
--- `w:commentRangeStart` and `w:commentRangeEnd` Word reads.
 local function marker_ids(inlines)
   local ids = {}
   for _, inline in ipairs(inlines) do
@@ -177,9 +156,6 @@ local function marker_ids(inlines)
   return ids
 end
 
--- The ordered shape of a comment body, one entry per inline: a field that moved
--- out of its token's place, a prefix or a suffix lost to the promotion, and a
--- token wrongly promoted each show up here, where two lists split by type do not.
 local function body_shape(inlines)
   local shape = {}
   for _, inline in ipairs(inlines) do
@@ -256,9 +232,6 @@ function TestCollabComments:test_the_start_marker_carries_the_author_and_the_dat
   lu.assertStrMatches(span.attributes.id, "%d+")
 end
 
--- The fan-out: every entry of a thread is a Word comment of its own, anchored
--- on the span the opening comment selected and carrying its own author and
--- timestamp, the replies following the opening in chronological order.
 function TestCollabComments:test_each_reply_becomes_a_comment_of_its_own()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -295,9 +268,6 @@ function TestCollabComments:test_each_reply_becomes_a_comment_of_its_own()
   lu.assertEquals(text_without_markers(out.doc.blocks[1]), LINES[PLAIN])
 end
 
--- The order of the closing markers is a condition of the feature rather than a
--- detail: Word threads the staggered order it writes itself and refuses the
--- reverse-nested one that adjacent spans produce by default.
 function TestCollabComments:test_the_closing_markers_repeat_the_opening_order()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -317,9 +287,6 @@ function TestCollabComments:test_the_closing_markers_repeat_the_opening_order()
   lu.assertEquals({ ids[4], ids[5], ids[6] }, { ids[1], ids[2], ids[3] })
 end
 
--- `word_id` hashes the entry's own local id against that entry's own body, so
--- two replies repeating one sentence under two ids stay two comments. Hashing
--- the store entry's id against the whole thread would collide all three.
 function TestCollabComments:test_the_word_id_is_hashed_per_entry()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -338,8 +305,6 @@ function TestCollabComments:test_the_word_id_is_hashed_per_entry()
   lu.assertEquals(distinct(marker_ids(out.doc.blocks[1].content)), 3)
 end
 
--- A tracked change stays in the opening comment's body, chronological and
--- printing both of its texts. No store in use carries one.
 function TestCollabComments:test_the_opening_body_keeps_its_tracked_changes_in_order()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -377,13 +342,6 @@ function TestCollabComments:test_the_opening_body_keeps_its_tracked_changes_in_o
   lu.assertStrContains(body, "Tracked change")
 end
 
--- A token pandoc reads as a bare URI becomes a `w:fldSimple` HYPERLINK field,
--- which carries its URL inside the part that cites it. Every other token stays
--- the Str the literal filter writes: a token with no scheme is never read, and
--- one the shape check refuses is handed back untouched. The two promoted tokens
--- carry the punctuation pandoc splits off a URL, a surrounding pair and a
--- sentence-final period, so the prefix and suffix branches are both exercised
--- and the field is asserted where its token sat rather than merely counted.
 function TestCollabComments:test_a_url_in_the_body_becomes_a_hyperlink_field()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -427,12 +385,6 @@ function TestCollabComments:test_a_url_in_the_body_becomes_a_hyperlink_field()
   lu.assertStrContains(fields[2].text, ">https://x.test/b?c=1&amp;d=2</w:t>")
 end
 
--- Both tokens below parse to a Link the content/target check lets through or
--- refuses on its own, and the byte-equality check against the token is what
--- settles each: an angle-bracketed autolink loses its delimiters to the parser,
--- so promoting it would drop them from the body, and a quote in the path comes
--- back percent-encoded in the target alone, so promoting it would show the
--- reader a URL the reviewer did not write.
 function TestCollabComments:test_an_angle_bracketed_url_stays_text()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -467,7 +419,6 @@ function TestCollabComments:test_a_url_whose_target_is_percent_encoded_stays_tex
   })
 end
 
--- Stair 1: the rewrite walks the body instead of iterating its top level.
 function TestCollabComments:test_a_bullet_item_is_reached()
   local out = run({
     blocks = { block_of(BULLET) },
@@ -478,7 +429,6 @@ function TestCollabComments:test_a_bullet_item_is_reached()
   lu.assertEquals(classes_at(out.doc.blocks[1].content[1][1].content), { "comment-start", "comment-end" })
 end
 
--- Stair 2a: the rewrite recurses into a formatting container.
 function TestCollabComments:test_a_wholly_bold_paragraph_is_reached_inside_its_strong()
   local out = run({
     blocks = { block_of(BOLD) },
@@ -490,8 +440,6 @@ function TestCollabComments:test_a_wholly_bold_paragraph_is_reached_inside_its_s
   lu.assertEquals(classes_at(out.doc.blocks[1].content[1].content), { "comment-start", "comment-end" })
 end
 
--- Both walks are wired for Header, and a comment on a heading is the one shape
--- a reviewer's remark on a whole section can take.
 function TestCollabComments:test_a_heading_is_reached()
   local out = run({
     blocks = { block_of(HEADING) },
@@ -502,7 +450,6 @@ function TestCollabComments:test_a_heading_is_reached()
   lu.assertEquals(classes_at(out.doc.blocks[1].content), { "comment-start", "comment-end" })
 end
 
--- Stair 2b: an atomic inline is an opaque run the selection can sit beside.
 function TestCollabComments:test_a_paragraph_carrying_a_citation_is_reached()
   local out = run({
     blocks = { block_of(CITED) },
@@ -517,9 +464,6 @@ function TestCollabComments:test_a_paragraph_carrying_a_citation_is_reached()
   lu.assertTrue(kinds.Cite)
 end
 
--- The refusal is what keeps an opaque run whole, and the warning is what keeps
--- the refusal from being a silent loss: the claim on a candidate is recorded
--- only once the rewrite has run to the end.
 function TestCollabComments:test_a_selection_cutting_an_atomic_inline_is_refused_and_named()
   local out = run({
     blocks = { block_of(CITED) },
@@ -529,9 +473,6 @@ function TestCollabComments:test_a_selection_cutting_an_atomic_inline_is_refused
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- Two comments on one paragraph is ordinary reviewer use, and the two cases
--- below are what hold the multi-candidate half of the rewrite: the sort that
--- puts the markers in document order, and the overlap that drops both.
 function TestCollabComments:test_two_disjoint_selections_in_one_paragraph_both_land()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -555,9 +496,6 @@ function TestCollabComments:test_two_overlapping_selections_are_both_dropped_and
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- The identical anchor is what hands the parent relation to the post-zip step,
--- so it may only ever come from one thread: two distinct comments reaching it
--- stay refused, which is what makes the derivation sound.
 function TestCollabComments:test_two_distinct_comments_on_one_span_are_both_dropped_and_named()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -568,9 +506,6 @@ function TestCollabComments:test_two_distinct_comments_on_one_span_are_both_drop
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- The one text view is a correctness requirement: a counting view rendering the
--- SoftBreak as a space would call this selection present and the rewrite would
--- then look for it one byte away.
 function TestCollabComments:test_the_counting_view_reads_a_soft_break_as_the_rewrite_does()
   local out = run({
     blocks = {
@@ -603,8 +538,6 @@ function TestCollabComments:test_a_selection_occurring_twice_is_named_ambiguous(
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- The count walks the document, metadata included, so a match there is a real
--- occurrence; the rewrite walks the body alone, so a title is never marked up.
 function TestCollabComments:test_a_selection_landing_only_in_metadata_is_named()
   local out = run({
     blocks = { block_of(TWICE) },
@@ -651,9 +584,6 @@ function TestCollabComments:test_a_selection_spanning_source_lines_is_named()
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- The three cases below hold the fallback: the stored range stays the fast path
--- and a drift in it costs the comment only where the source cannot carry it
--- alone.
 function TestCollabComments:test_a_range_spanning_source_lines_resolves_on_its_unique_literal()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -670,13 +600,6 @@ function TestCollabComments:test_a_range_spanning_source_lines_resolves_on_its_u
   lu.assertEquals(classes_at(out.doc.blocks[1].content), { "comment-start", "comment-end" })
 end
 
--- The case above fabricates a two-line range over a single-line literal, so it
--- holds the fallback and not the recovery it enables. Here the stored selection
--- itself spans the two fixture lines, which is what a reviewer selecting across
--- a soft-wrapped sentence files: the fast path refuses every multi-line range by
--- construction, so the literal is the only route, and it has to be found with
--- its newline on both sides, the source joined by lines and the rendered block
--- reading its SoftBreak as one.
 function TestCollabComments:test_a_selection_spanning_two_source_lines_resolves_on_its_literal()
   local out = run({
     blocks = { block_of(WRAPPED, WRAPPED + 1) },
@@ -727,9 +650,6 @@ function TestCollabComments:test_a_stale_range_whose_literal_is_not_unique_in_th
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- The three cases below hold the apostrophe normalisation: the comparator reads
--- the two forms as one character, so the form the source carries and the form
--- the store carries each cost the comment nothing.
 function TestCollabComments:test_a_stored_curly_literal_resolves_against_a_straight_source()
   local out = run({
     blocks = { block_of(APOSTROPHE) },
@@ -778,8 +698,6 @@ function TestCollabComments:test_show_resolved_brings_it_back()
   lu.assertStrContains(pandoc.utils.stringify(first_span(out.doc.blocks[1].content)), "Resolved")
 end
 
--- The default is what keeps the filter a no-op for every document of a
--- consuming project that does not ask for comments.
 function TestCollabComments:test_a_document_that_does_not_ask_is_left_alone()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -800,8 +718,6 @@ function TestCollabComments:test_other_formats_are_left_alone()
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- The shape every real store has: the document sits in a subdirectory and the
--- store at the project root, so the walk climbs and the key carries the folder.
 function TestCollabComments:test_a_nested_document_finds_the_store_above_it()
   local out = run({
     subdir = "docs/csi",
@@ -821,8 +737,6 @@ function TestCollabComments:test_an_entry_naming_another_document_is_not_exporte
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- A store the schema check refuses is a total loss of the export, so it is
--- named: the delivery check for this filter is the stderr of the render.
 function TestCollabComments:test_an_unparsable_store_is_named()
   local out = run({
     blocks = { block_of(PLAIN) },
@@ -857,8 +771,6 @@ function TestCollabComments:test_a_store_holding_an_invalid_entry_names_that_ent
   lu.assertEquals(classes_at(out.doc.blocks[1].content), {})
 end
 
--- A scalar where the block is expected is named and ignored, rather than
--- costing the render: every other refusal of this filter exits 0.
 function TestCollabComments:test_a_scalar_metadata_value_is_named_and_ignored()
   local out = run({
     blocks = { block_of(PLAIN) },
