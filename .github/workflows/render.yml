@@ -53,6 +53,15 @@ jobs:
 
       - name: Lua type check (lua-language-server)
         run: |
+          share=$(quarto --paths | sed -n 2p)
+          jq -n --arg share "$share" '{
+            "Lua.runtime.version": "Lua 5.4",
+            "Lua.workspace.checkThirdParty": "Disable",
+            "Lua.workspace.library": [($share + "/lua-types")],
+            "Lua.runtime.plugin": ($share + "/lua-plugin/plugin.lua"),
+            "Lua.workspace.ignoreDir": ["_extensions/hebstr-doc/_extensions", "tests/luaunit.lua"],
+            "Lua.diagnostics.disable": ["trailing-space"]
+          }' > .luarc.json
           curl -sSL -o "$RUNNER_TEMP/luals.tar.gz" https://github.com/LuaLS/lua-language-server/releases/download/3.18.2/lua-language-server-3.18.2-linux-x64.tar.gz
           mkdir -p "$RUNNER_TEMP/luals" && tar -xzf "$RUNNER_TEMP/luals.tar.gz" -C "$RUNNER_TEMP/luals"
           "$RUNNER_TEMP/luals/bin/lua-language-server" --check . --checklevel Warning

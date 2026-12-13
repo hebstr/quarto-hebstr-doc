@@ -31,6 +31,7 @@ npm-debug.log*
 
 # Lua
 luacov.*.out
+/.luarc.json
 
 # Office lock files
 ~$*
