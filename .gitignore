@@ -7,10 +7,6 @@
 /*.html
 /*.docx
 
-# Render probes staged at the root by tests/*.sh
-/*-probe.qmd
-/figure-pair-project/
-
 # R
 .Rhistory
 .RData

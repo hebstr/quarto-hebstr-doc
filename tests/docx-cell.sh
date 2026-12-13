@@ -3,18 +3,15 @@
 set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-probe=${repo_root}/tests/docx-cell-probe.qmd
-staged=${repo_root}/docx-cell-probe.qmd
-rendered=${repo_root}/docx-cell-probe.docx
-render_log=$(mktemp)
+work_dir=$(mktemp -d)
+trap 'rm -rf -- "$work_dir"' EXIT
+staged=${work_dir}/docx-cell-probe.qmd
+rendered=${work_dir}/docx-cell-probe.docx
+render_log=${work_dir}/render.log
 
-cleanup() {
-  rm -rf -- "$staged" "$rendered" "$render_log" "${repo_root}/docx-cell-probe_files"
-}
-trap cleanup EXIT
-
-cp -- "$probe" "$staged"
-if ! quarto render "$staged" --to hebstr-doc-docx >"$render_log" 2>&1; then
+cp -R -- "${repo_root}/_extensions" "${work_dir}/_extensions"
+cp -- "${repo_root}/tests/docx-cell-probe.qmd" "$staged"
+if ! (cd -- "$work_dir" && quarto render "$staged" --to hebstr-doc-docx) >"$render_log" 2>&1; then
   cat -- "$render_log" >&2
   printf 'FAIL  the probe did not render\n' >&2
   exit 1

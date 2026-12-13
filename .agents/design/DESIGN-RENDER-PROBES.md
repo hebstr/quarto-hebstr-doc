@@ -2,7 +2,10 @@
 
 The `tests/*.sh` probes render a fixture through a real `quarto render` and assert on the output.
 Each one covers what the luaunit suite cannot prove: that the shape a filter handles still reaches it inside Quarto's pipeline.
-The harness rules they share are in `AGENTS.md` « Validation »; why they stage their fixture at the repo root is in DESIGN-DOCS-SITE.md.
+The harness rules they share are in `AGENTS.md` « Validation ».
+Each probe renders from inside a `mktemp -d` holding a copy of `_extensions/`, its fixture and the sidecars the fixture reads, the shape of `tests/run.sh` in `mcanouil/quarto-code-window`: with no `_quarto.yml`, Quarto resolves `_extensions/` beside the input only (DESIGN-DOCS-SITE.md), and a directory outside the tree leaves nothing behind a probe killed past its trap.
+`_extensions/` (2.1 MB) is copied rather than linked so that no probe rests on Quarto following a symlink, which code-window's harness reports it does not do before a pre-render script; the `figure-pair.sh` project case keeps its `../_extensions` link, which points at that copy.
+`fonts-svg.sh` keeps its work directory when its assertions fail and prints the path of the rendered page.
 
 ## `anx-float.sh`
 

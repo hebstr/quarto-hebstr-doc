@@ -4,20 +4,24 @@ set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 source_qmd=${repo_root}/example.qmd
-rendered=${repo_root}/fonts-svg-probe.html
-render_log=$(mktemp)
+work_dir=$(mktemp -d)
+staged=${work_dir}/example.qmd
+rendered=${work_dir}/example.html
+render_log=${work_dir}/render.log
 
 keep=
 cleanup() {
-  rm -f -- "$render_log"
   if [ "$keep" = "" ]; then
-    rm -f -- "$rendered"
+    rm -rf -- "$work_dir"
   fi
 }
 trap cleanup EXIT
 
-if ! quarto render "$source_qmd" --to hebstr-doc-html \
-  --output "$(basename -- "$rendered")" >"$render_log" 2>&1; then
+cp -R -- "${repo_root}/_extensions" "${work_dir}/_extensions"
+cp -R -- "${repo_root}/scripts" "${work_dir}/scripts"
+cp -- "$source_qmd" "${repo_root}/example.bib" "${repo_root}/filetree.yml" "$work_dir"
+
+if ! (cd -- "$work_dir" && quarto render "$staged" --to hebstr-doc-html) >"$render_log" 2>&1; then
   cat -- "$render_log" >&2
   printf 'FAIL  example.qmd did not render\n' >&2
   exit 1

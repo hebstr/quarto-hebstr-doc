@@ -21,7 +21,7 @@ The user's deciding fact, given on 2026-11-07: the extension is meant to grow.
 A reference that grows inside a 447-line `README.md` grows on a surface GitHub renders without a table of contents, without search and without a rendered result, which is what the three documented features of the theme need most.
 
 The reference point reached in the cascade is the idiom of the dominant practice, for want of anything closer.
-This repository has no precedent: it carries no `_quarto.yml` at all, which is precisely why the five probes of `tests/` are staged at the root, the extension lookup not walking up out of `tests/`.
+This repository has no precedent: it carries no `_quarto.yml` at all, which is why the probes of `tests/` were staged at the root until 2026-12-13, the extension lookup not walking up out of `tests/`; they now render in a temporary directory holding a copy of `_extensions/` (DESIGN-RENDER-PROBES.md).
 The sibling `quarto-hebstr-book` gives the convention of a Quarto project sitting at an extension repository's own root, its `_quarto.yml` beside `_extensions/hebstr-book/`, but it carries no documentation site.
 Four of Canouil's repositories give the arrangement itself, read on 2026-11-07: `README.md` at 22 and 25 lines over `Installation`, `Documentation` and `Licence`, the reference as an option table in `docs/reference.qmd`, the demo in `docs/examples.qmd` showing each source before its result, a root `example.qmd` kept as the multi-format artefact, and `docs` excluded from the template by `.quartoignore`.
 
@@ -49,6 +49,7 @@ That is what makes the mechanism a decision rather than a detail.
 Also measured on 2026-11-07: a `_quarto.yml` at the repository root with `render: [docs/*.qmd]` renders to `_site/docs/index.html` and generates a `_site/index.html` redirect of its own.
 It leaves the probes working: a `.qmd` staged at the root, outside the `render:` list and rendered with the explicit `--to` the five probes all pass, lands beside its source rather than in `_site/`, with the theme applied.
 It was rejected on blast radius alone: it turns the whole repository into a Quarto project, so five probes and two workflows change context for a result the link reaches with none.
+Since 2026-12-13 the probes render outside the repository, so only the two workflows remain in that radius.
 
 ## Under `embed-resources: false` every asset the stylesheets name reaches the site
 

@@ -3,19 +3,16 @@
 set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-probe=${repo_root}/tests/r-syntax-probe.qmd
-staged=${repo_root}/r-syntax-probe.qmd
-rendered=${repo_root}/r-syntax-probe.html
-render_log=$(mktemp)
+work_dir=$(mktemp -d)
+trap 'rm -rf -- "$work_dir"' EXIT
+staged=${work_dir}/r-syntax-probe.qmd
+rendered=${work_dir}/r-syntax-probe.html
+render_log=${work_dir}/render.log
 
-cleanup() {
-  rm -rf -- "$staged" "$rendered" "$render_log" "${repo_root}/r-syntax-probe_files"
-}
-trap cleanup EXIT
+cp -R -- "${repo_root}/_extensions" "${work_dir}/_extensions"
+cp -- "${repo_root}/tests/r-syntax-probe.qmd" "$staged"
 
-cp -- "$probe" "$staged"
-
-if ! quarto render "$staged" --to hebstr-doc-html >"$render_log" 2>&1; then
+if ! (cd -- "$work_dir" && quarto render "$staged" --to hebstr-doc-html) >"$render_log" 2>&1; then
   cat -- "$render_log" >&2
   printf 'FAIL  the probe did not render\n' >&2
   exit 1

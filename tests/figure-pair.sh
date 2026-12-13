@@ -3,21 +3,19 @@
 set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-probe=${repo_root}/tests/figure-pair-probe.qmd
-staged=${repo_root}/figure-pair-probe.qmd
-rendered=${repo_root}/figure-pair-probe.html
-project_probe=${repo_root}/tests/figure-pair-project-probe.qmd
-project=${repo_root}/figure-pair-project
-render_log=$(mktemp)
+work_dir=$(mktemp -d)
+trap 'rm -rf -- "$work_dir"' EXIT
+staged=${work_dir}/figure-pair-probe.qmd
+rendered=${work_dir}/figure-pair-probe.html
+project=${work_dir}/figure-pair-project
+render_log=${work_dir}/render.log
 
-cleanup() {
-  rm -rf -- "$staged" "$rendered" "$render_log" "${repo_root}/figure-pair-probe_files" "$project"
-}
-trap cleanup EXIT
+cp -R -- "${repo_root}/_extensions" "${work_dir}/_extensions"
+mkdir -p -- "${work_dir}/tests/fixtures"
+cp -R -- "${repo_root}/tests/fixtures/figure-pair" "${work_dir}/tests/fixtures/figure-pair"
+cp -- "${repo_root}/tests/figure-pair-probe.qmd" "$staged"
 
-cp -- "$probe" "$staged"
-
-if ! quarto render "$staged" --to hebstr-doc-html >"$render_log" 2>&1; then
+if ! (cd -- "$work_dir" && quarto render "$staged" --to hebstr-doc-html) >"$render_log" 2>&1; then
   cat -- "$render_log" >&2
   printf 'FAIL  the probe did not render\n' >&2
   exit 1
@@ -57,7 +55,7 @@ ln -s -- ../_extensions "${project}/_extensions"
 cp -- "$repo_root"/tests/fixtures/figure-pair/a-light.svg "$repo_root"/tests/fixtures/figure-pair/a-dark.svg "${project}/out/"
 printf 'project:\n  type: default\n  execute-dir: project\n' >"${project}/_quarto.yml"
 printf 'resource-path:\n  - ..\n' >"${project}/sub/_metadata.yml"
-cp -- "$project_probe" "${project}/sub/probe.qmd"
+cp -- "${repo_root}/tests/figure-pair-project-probe.qmd" "${project}/sub/probe.qmd"
 
 if ! (cd -- "$project" && quarto render sub/probe.qmd --to hebstr-doc-html) >"$render_log" 2>&1; then
   cat -- "$render_log" >&2

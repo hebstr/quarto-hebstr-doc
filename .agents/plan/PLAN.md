@@ -55,11 +55,7 @@
   - Measured on quarto 1.10.19: zero warning, and `QUARTO_PROJECT_OUTPUT_FILES` still reaches the script.
   - Constraints: the entry path keeps a slash (a bare basename fails with `Failed to spawn`); it then runs under the `PATH`'s `python3`, so it stays stdlib only.
   - Sites to change: its docstring, the comment naming it in `filters/collab-comments.lua`, the `post-render` block of `README.md`, `SCRIPT` in `tests/thread-docx.py`, each consumer's `_quarto.yml`.
-- [ ] Render probes in a temporary directory (decided with the user on 2026-12-13), on the model of `tests/run.sh` in `mcanouil/quarto-code-window`: a `mktemp -d` holding a copy of `_extensions/` and the fixture, removed by the trap.
-  - Six `tests/*.sh` stage their `.qmd` at the repo root, `figure-pair.sh` also builds `figure-pair-project/` there and `fonts-svg.sh` writes `fonts-svg-probe.html`; a probe killed past its trap leaves the copy in the tree, which the `.gitignore` « Render probes » block exists for.
-  - `figure-pair.sh` leaves `figure-pair-probe.html` at the root after every run, green ones included: it reassigns `rendered` to the project render before the `EXIT` trap reads it (measured 2026-12-13).
-  - DESIGN-RENDER-PROBES.md points to DESIGN-DOCS-SITE.md for the staging, a pointer this item moves.
-  - Done when `git status --short --ignored` is identical before and after a run of every probe, that `.gitignore` block is gone, and each probe still fails against the mutation it guards.
+- [x] Render probes in a temporary directory (2026-12-13): each `tests/*.sh` renders in a `mktemp -d` holding a copy of `_extensions/` and its fixture; DESIGN-RENDER-PROBES.md holds the shape.
 - [ ] Options schema `_schema.yml` (decided with the user on 2026-12-13, the extension being meant for other users in time), on the model of `mcanouil/quarto-code-window`, whose filter validates the options at render against a Quarto Wizard v2 schema.
   - The schema can describe options, shortcodes, formats, attributes, classes and projects; the two MIT validation modules already sit in the embedded code-window's `_vendor/`.
   - Owed: `/design`, which must first settle the « no consumer but its author » premise this intent reopens, in every record stating it: `AGENTS.md` « Release and git », DESIGN-FILETREE-PROFILES.md, the publishing ruling of RECO-SHORTCODES-EXTRACTION.md, the public-API passages of PLAN-FEAT.md, the install-route row of PLAN-DEFERRED.md, memory `feedback_review_severity_hebstr_doc`.
