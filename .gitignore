@@ -61,5 +61,7 @@ Thumbs.db
 
 # Local only
 /.claude/
+/.agents/handoff/
+/.agents/screenshots/
 TODO.md
 PROMPT.md
