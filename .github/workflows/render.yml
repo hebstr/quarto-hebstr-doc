@@ -51,49 +51,27 @@ jobs:
           mkdir -p "$RUNNER_TEMP/luals" && tar -xzf "$RUNNER_TEMP/luals.tar.gz" -C "$RUNNER_TEMP/luals"
           "$RUNNER_TEMP/luals/bin/lua-language-server" --check . --checklevel Warning
 
-      # Renders its own probe: the bundled R syntax definition only prevails
-      # through Quarto's last-wins ordering, which a Quarto upgrade could change
-      # without failing the Lua suite or the render below.
       - name: R syntax token assertions
         run: bash tests/r-syntax-tokens.sh
 
-      # Same ordering, read the other way: Quarto ships no python.xml today, so
-      # one of its own would be appended after the document's and win, the fork
-      # falling silent on a green render.
       - name: Python syntax token assertions
         run: bash tests/python-syntax-tokens.sh
 
-      # Renders its own probe too: a float that stops reaching the custom
-      # crossref type loses its number and caption without failing the render.
       - name: Annexe float assertions
         run: bash tests/anx-float.sh
 
-      # The pairing filter sits in a post-quarto stage and reads the Image
-      # Quarto leaves inside a sub-captioned layout: only a render shows it
-      # kept one numbered figure, its layout and its cross-reference.
       - name: Figure pair assertions
         run: bash tests/figure-pair.sh
 
-      # The one assertion no render can make on its own: LibreOffice converts a
-      # document Word refuses, so a cell left open by a raw OOXML table shows
-      # nowhere else.
       - name: DOCX cell assertions
         run: bash tests/docx-cell.sh
 
-      # The caption filter hangs on the shape and stage Quarto writes float
-      # captions in, neither documented, and tools/check-docx.R (officer)
-      # reads what of template.dotx Pandoc carries into the output.
       - name: DOCX template assertions
         run: bash tests/docx-template.sh
 
-      # The threading step runs after the zip is closed, so no render reaches it
-      # and the Lua suite cannot: this probe builds its own package instead.
       - name: DOCX comment threading assertions
         run: python3 tests/thread-docx.py
 
-      # The one half no other gate reaches: this runner installs neither Luciole
-      # nor Fira Code, so it is where fonts/register.R actually registers them,
-      # and a silent fallback shows only in the figures of a real render.
       - name: Figure font assertions
         run: bash tests/fonts-svg.sh
 
