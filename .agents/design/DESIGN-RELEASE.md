@@ -9,7 +9,7 @@ The tool's reading, costs and revisit trigger are in `~/dotfiles/_meta/notes/dev
 - `review-mode: "pr"`, the tool's default: a job runs `versionary run` on each push to `main`, opens or updates the `versionary/release` PR when a `feat`, `fix` or breaking commit is pending, and publishes the tag and the GitHub Release on the push that merges it.
 - The job is `release` in `render.yml`, `needs: render`, on `push` to `main` only (the « CI and release » recipe of versionary's `docs/guide/workflows.md`): no tag leaves a red `main`, and `quarto add …@<tag>` distributes every tag.
 - Token: the built-in `GITHUB_TOKEN`, with the repository setting « Allow GitHub Actions to create and approve pull requests » turned on by the user (`can_approve_pull_request_reviews` read `false` on 2026-12-14).
-  Nothing downstream needs the tag push to trigger a workflow (`pages.yml` runs on push to `main`), so no PAT; the release PR, opened by that token, runs no check, and the merge push runs `render.yml`.
+  Nothing downstream needs the tag push to trigger a workflow (`pages.yml` runs on push to `main`), so no PAT; the release PR, opened by that token, runs no job (« The first release »), and the merge push runs `render.yml`.
 - `jolars/versionary` is pinned by SHA with `versionary-version` set, and moves with the workflows' actions block (`AGENTS.md` « Release and git »).
   `209354fb7814cf8f735f5b4d6ef20fb3ed212837` is the commit of tag `v1.11.1` (`gh api repos/jolars/versionary/git/ref/tags/v1.11.1`, 2026-12-14); the version comment usual beside a SHA pin is refused by the comment hook, so the correspondence lives here.
 - `release.yml` went: its `awk` extracted `## <version> (`, and the generated heading opens on `## [`.
@@ -63,6 +63,13 @@ Third trial at `dea4b11`, the takeover files uncommitted (the git write guard re
 
 In the working tree with the takeover files, before the commit: `verify` passes and `plan` reads baseline `dea4b11`, 0 commits, no release.
 
+## The first release, 2026-12-14
+
+- At `829185f`, `plan` gave 0.1.0 from a window of one commit, the section holding the prose line alone: the `Release-As: 0.1.0` footer is read.
+- Run 49367454997 at `5c2f8e7` opened PR #11 `chore(release): v0.1.0` with `GITHUB_TOKEN`, changing only `version.txt`, the `version:` line, the `CHANGELOG.md` heading and a new `.versionary-manifest.json`.
+- The PR's `pull_request` run 49369050330, triggered by `github-actions[bot]`, created 0 jobs, stayed open until the merge and closed as `failure` one second after it, so it ran no test; seen once, its cause unread (a job-less run has no log).
+- The squash merge `855228d` (`chore(release): v0.1.0 (#11)`, trailer kept) ran `render.yml` 49371590358, three jobs green, and `release` published tag `v0.1.0` on `855228d` and the GitHub Release `v0.1.0`, Latest, its body the prose line.
+
 ## Rejected
 
 - `review-mode: "direct"` on `workflow_dispatch`: off the tool's documented trigger (a push after CI), the Action's stale-run guard covers `push` only (`src/action/index.ts`), and the generated section becomes public with no review before the tag.
@@ -74,8 +81,6 @@ In the working tree with the takeover files, before the commit: `verify` passes 
 
 ## Open
 
-- Untested until the first real release: PR creation with `GITHUB_TOKEN` once the setting is on, and publication on the squash merge push.
-  The `Release-As: 0.1.0` footer is read: at `829185f`, `plan` gives 0.1.0 from a window of one commit, and the section holds the prose line alone.
-  Either failing, or a release whose output needs hand repair after the merge, is the revisit trigger of `versionary-reco.md`.
+- A release whose output needs hand repair after the merge is the revisit trigger of `versionary-reco.md`.
 - `hasReleaseStateChangeAtHead`, the merge-commit path, is not read; the squash rule makes it moot.
 - The `commit` skill, outside this repository, types commits from its own rules; whether it reads `AGENTS.md` « Release and git » before typing a `fix` is unchecked.

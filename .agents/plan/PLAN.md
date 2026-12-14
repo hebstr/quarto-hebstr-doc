@@ -2,7 +2,7 @@
 
 ## State
 
-- No tag left; versionary restarts at 0.1.0 (item below). Done items citing `CHANGELOG.md` read `git show dea4b11:CHANGELOG.md`.
+- Done items citing `CHANGELOG.md` read `git show dea4b11:CHANGELOG.md`.
 - Blocker: the Word reading debt, PLAN-DEFERRED.md row of 2026-10-29, point (c).
 
 ## Open backlog
@@ -72,10 +72,7 @@
 - [ ] Move `script` and `filetree` out into standalone Quarto extensions (reopened 2026-09-27, widened to sharing the theme with `quarto-hebstr-book`).
   - Next: `/design` in a new conversation; its brief is the « Reopened » section of RECO-SHORTCODES-EXTRACTION.md.
   - A standalone `script` must carry the two `script` decisions below. The Naming decision anticipates an extraction.
-- [ ] Release through versionary, changelog generated, numbering restarted at 0.1.0 (DESIGN-RELEASE.md, 2026-12-14; tool reading in `~/dotfiles/_meta/notes/dev/versionary-reco.md`).
-  - Done in 829185f: `version.txt` and `version:` at 0.0.0, `versionary.jsonc` with `bootstrap-sha` `dea4b11`, `CHANGELOG.md` cut to one `## Unreleased` line, the `release` job in `render.yml`, `release.yml` removed, `AGENTS.md` « Release and git » and « SCSS » rewritten.
-  - The takeover commit carries the footer `Release-As: 0.1.0`.
-  - Owed to the user: turn on « Allow GitHub Actions to create and approve pull requests » (`can_approve_pull_request_reviews` reads `false`); push; squash-merge the `chore(release): v0.1.0` PR.
+- [x] Release through versionary, numbering restarted at 0.1.0 (2026-12-14): `v0.1.0` published from the squash merge of PR #11 (`855228d`); rationale, the first release and what stays open in DESIGN-RELEASE.md.
 
 ## Binding decisions
 
