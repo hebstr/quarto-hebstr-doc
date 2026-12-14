@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "release-type": "simple",
+  "bootstrap-sha": "dea4b11d1e44aabda118ae5e21c97fe1c0a8e46e",
+  "packages": {
+    ".": {
+      "extra-files": [
+        {
+          "type": "regex",
+          "path": "_extensions/hebstr-doc/_extension.yml",
+          "pattern": "^version: (\\d+\\.\\d+\\.\\d+)$"
+        }
+      ]
+    }
+  }
+}

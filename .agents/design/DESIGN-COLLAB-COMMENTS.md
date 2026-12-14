@@ -339,7 +339,7 @@ The repository and the package keep the upstream name, against the naming conven
 
 ### The repository is its own because one tag cannot version two channels
 
-The release procedure of this repository is one annotated `v*` tag per release, and `release.yml` fails when `CHANGELOG.md` carries no non-empty section matching that tag. A second artifact with its own cadence and its own channel cannot be versioned by the same tag. Two mechanical costs sit beside that one: `vsce` reads its manifest at the package root, where this root `package.json` pins the CSS gate toolchain, and `quarto add <owner>/<repo>` fetches the whole repository tarball, so every consumer of the theme would download the TypeScript source.
+The release procedure of this repository was, until 2026-12-14 (versionary since, DESIGN-RELEASE.md), one annotated `v*` tag per release, and `release.yml` failed when `CHANGELOG.md` carried no non-empty section matching that tag. A second artifact with its own cadence and its own channel cannot be versioned by the same tag. Two mechanical costs sit beside that one: `vsce` reads its manifest at the package root, where this root `package.json` pins the CSS gate toolchain, and `quarto add <owner>/<repo>` fetches the whole repository tarball, so every consumer of the theme would download the TypeScript source.
 
 ### The distribution follows `quarto-cell-options`, not `material-night-purple`
 

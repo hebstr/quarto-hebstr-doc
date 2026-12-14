@@ -69,3 +69,24 @@ jobs:
             example.html
             example_files/
           if-no-files-found: warn
+
+  release:
+    needs: render
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: versionary-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: jolars/versionary@209354fb7814cf8f735f5b4d6ef20fb3ed212837
+        with:
+          token: ${{ github.token }}
+          versionary-version: 1.11.1

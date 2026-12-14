@@ -83,7 +83,7 @@ What the fetch leaves behind without the dependency: its `website:` defaults are
 - **The README keeps the reference and the site holds the demo alone.** Disqualified by the drift the section above measures, and because the site would then carry nothing the published `example.qmd` does not already show.
 - **Do nothing.** The position this conversation opened on, and the one the user's growth fact closed on 2026-11-07.
 - **`example.qmd` retires into the site.** Disqualified by `tests/fonts-svg.sh`, whose source-side condition is that document's own `source()` call, and by the artefact role Canouil's layout keeps for it.
-- **A changelog page by inclusion.** Disqualified by the escape measurement above. If the page is wanted later, the two routes left are a pre-render that copies `CHANGELOG.md` and rewrites `{{<` into `{{{<`, or no page at all, the release bodies `release.yml` publishes already carrying each section.
+- **A changelog page by inclusion.** Disqualified by the escape measurement above. If the page is wanted later, the two routes left are a pre-render that copies `CHANGELOG.md` and rewrites `{{<` into `{{{<`, or no page at all, the GitHub Releases versionary publishes already carrying each section.
 
 ## What stays open
 

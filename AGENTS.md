@@ -50,7 +50,7 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
 - `filters/toggle-position.html` builds `.hebstr-rail` in the left page gutter: a wider rail means a wider page gutter, which narrows the text column, and below 768 px a change to the 1 rem page gutters moves both `right` values of the toggle and the links with it.
   A runtime layout is checked by headless capture, no probe covers it; rationale and measurements in `DESIGN-HTML-CHROME.md`.
 - Layout-chrome variables (`$navbar-bg`, `$sidebar-bg`, `$footer-bg`) must be Sass-resolvable colours and have no `:root` counterpart.
-- The `!default` variables and `:root` properties are the public API: renaming one is a `### Breaking Changes` entry.
+- The `!default` variables and `:root` properties are the public API: renaming one is a breaking commit (`!`).
 - Code window and filetree keep a dark palette in both schemes.
 - In a `callout-style-simple` header the icon and the collapse toggle are pinned to the title's first line, never centred in the header: centring would follow the title's `margin-bottom`, which `:has(.callout-body > *)` changes with the body.
   The toggle's top margin carries an optical lift measured on the shipped font, so a font change owes a re-measure (`DESIGN-HTML-CHROME.md`).
@@ -132,18 +132,20 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
 
 ## Release and git
 
-- Release: bump `version` in `_extension.yml`, move `## Unreleased` under `## X.Y.Z (YYYY-MM-DD)`, commit `chore(release): X.Y.Z`.
-  The user tags and pushes (`git tag` is blocked).
-- `CHANGELOG.md` follows `mcanouil/quarto-code-window`: Breaking Changes, New Features, Bug Fixes, Refactoring, Documentation.
-  `release.yml` matches the heading shape.
-- A bullet opens on a conventional-commit type and a capital, is imperative, says what it buys the reader.
-  No implementation narration, no `(#NN)`.
-- A bullet is one line, with no migration prose (the extension has no consumer but its author) and no list of internal tooling.
-  A fix to a feature of the same release folds into the feature's bullet, and an entry a later release supersedes is deleted.
+- Versionary releases (`versionary.jsonc`, rationale in `DESIGN-RELEASE.md`): it computes the version from the commit types and writes `version.txt`, the `version:` line of `_extension.yml`, `CHANGELOG.md`, the `vX.Y.Z` tag and the GitHub Release.
+  None of these is edited by hand.
+- The `release` job of `render.yml` opens or updates the `versionary/release` PR on each push to `main` that passes `render`, and publishes on the push that merges it.
+  The user merges that PR by squash, never by merge commit; an agent never merges it.
+- The version is 0.x: a breaking commit or a `feat` bumps the minor, a `fix` the patch.
+  1.0.0 is the user's call, through a `Release-As: 1.0.0` footer on a commit that changes a file (an empty commit drops the footer silently).
+- The commit type writes the changelog: `feat` and `fix` only for what a consumer of the extension sees.
+  A test fix is `test`, a CI fix `ci`, a fix to the demo page `docs(example)`, a dependency update `chore(deps)` unless it breaks (`!`).
+  A breaking commit names what breaks in its description, the only text its entry prints.
+- While the release PR is open, `versionary exclude <sha>` drops a fix to an unreleased feature and `versionary correct <sha> --message …` retypes a mistyped commit; both write `commit-overrides` into `versionary.jsonc`, committed as `chore`.
 - `quarto add <user>/<repo>` takes `main`, `@<tag>` pins: the tag is the only distribution mechanism.
 - Commits go through the `commit` skill.
   Push, tag, branch, merge, rebase and PR stay the user's.
-- The workflows' actions move up as one block, after reading the release notes of every major crossed, never by a bare tag bump: `upload-artifact` has a history of breaking majors, and `upload-pages-artifact` and `deploy-pages` drive the public demo.
+- The workflows' actions move up as one block, after reading the release notes of every major crossed, never by a bare tag bump: `upload-artifact` has a history of breaking majors, `upload-pages-artifact` and `deploy-pages` drive the public demo, and `jolars/versionary` is pinned by SHA with its `versionary-version` input set to the same release.
 - The embedded code-window has no local patch: `quarto update --embed hebstr-doc mcanouil/quarto-code-window@<tag>`.
   Pin a tag and check `main.lua` still exists upstream.
   hebstr-doc wires its filters by hand: diff the upstream `contributes.filters` against the html block of `_extension.yml` at each update.
