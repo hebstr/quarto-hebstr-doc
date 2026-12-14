@@ -24,7 +24,7 @@ The tool's reading, costs and revisit trigger are in `~/dotfiles/_meta/notes/dev
   1.0.0 is the user's call, through a `Release-As: 1.0.0` footer.
 - `Release-As` wins over a computed bump only when its commit changes a file: `git log <range> -- <pathspec>` (`src/git/commits.ts`) drops an empty commit, footer included, without a warning (both measured, below).
   It is refused when not greater than `version.txt` (`resolveReleaseAsOverride`, read).
-- The tags `v0.9.0` to `v1.14.0` (25) and their 23 GitHub Releases are to be deleted by the user before any release (owed, PLAN.md).
+- The tags `v0.9.0` to `v1.14.0` (25) and their 23 GitHub Releases were deleted by the user on 2026-12-14 (`git ls-remote --tags origin` and `gh release list` empty).
   Kept, `v0.9.0`, `v0.11.0` and `v0.12.0` would be reached by the new numbering, and publishing reuses an existing tag of the same name (« Idempotency, retries, and recovery » of `docs/guide/workflows.md`), so a release would point at a 2026 spring commit.
 - The curated history of 1.x leaves `CHANGELOG.md`; `git show dea4b11:CHANGELOG.md` holds it.
 
@@ -74,7 +74,8 @@ In the working tree with the takeover files, before the commit: `verify` passes 
 
 ## Open
 
-- Untested until the first real release: PR creation with `GITHUB_TOKEN` once the setting is on, the `Release-As: 0.1.0` footer of the takeover commit (the release PR titled `chore(release): v0.1.0` confirms it), and publication on the squash merge push.
+- Untested until the first real release: PR creation with `GITHUB_TOKEN` once the setting is on, and publication on the squash merge push.
+  The `Release-As: 0.1.0` footer is read: at `829185f`, `plan` gives 0.1.0 from a window of one commit, and the section holds the prose line alone.
   Either failing, or a release whose output needs hand repair after the merge, is the revisit trigger of `versionary-reco.md`.
 - `hasReleaseStateChangeAtHead`, the merge-commit path, is not read; the squash rule makes it moot.
 - The `commit` skill, outside this repository, types commits from its own rules; whether it reads `AGENTS.md` « Release and git » before typing a `fix` is unchecked.

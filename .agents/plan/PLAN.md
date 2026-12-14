@@ -2,7 +2,7 @@
 
 ## State
 
-- Latest tag v1.14.0; versionary restarts at 0.1.0 (item below). Done items citing `CHANGELOG.md` read `git show dea4b11:CHANGELOG.md`.
+- No tag left; versionary restarts at 0.1.0 (item below). Done items citing `CHANGELOG.md` read `git show dea4b11:CHANGELOG.md`.
 - Blocker: the Word reading debt, PLAN-DEFERRED.md row of 2026-10-29, point (c).
 
 ## Open backlog
@@ -73,9 +73,9 @@
   - Next: `/design` in a new conversation; its brief is the « Reopened » section of RECO-SHORTCODES-EXTRACTION.md.
   - A standalone `script` must carry the two `script` decisions below. The Naming decision anticipates an extraction.
 - [ ] Release through versionary, changelog generated, numbering restarted at 0.1.0 (DESIGN-RELEASE.md, 2026-12-14; tool reading in `~/dotfiles/_meta/notes/dev/versionary-reco.md`).
-  - Done in the working tree: `version.txt` and `version:` at 0.0.0, `versionary.jsonc` with `bootstrap-sha` `dea4b11`, `CHANGELOG.md` cut to one `## Unreleased` line, the `release` job in `render.yml`, `release.yml` removed, `AGENTS.md` « Release and git » and « SCSS » rewritten.
+  - Done in 829185f: `version.txt` and `version:` at 0.0.0, `versionary.jsonc` with `bootstrap-sha` `dea4b11`, `CHANGELOG.md` cut to one `## Unreleased` line, the `release` job in `render.yml`, `release.yml` removed, `AGENTS.md` « Release and git » and « SCSS » rewritten.
   - The takeover commit carries the footer `Release-As: 0.1.0`.
-  - Owed to the user: delete the 25 tags `v0.9.0` to `v1.14.0` and their 23 GitHub Releases before any release; turn on « Allow GitHub Actions to create and approve pull requests » (`can_approve_pull_request_reviews` reads `false`); push; squash-merge the `chore(release): v0.1.0` PR.
+  - Owed to the user: turn on « Allow GitHub Actions to create and approve pull requests » (`can_approve_pull_request_reviews` reads `false`); push; squash-merge the `chore(release): v0.1.0` PR.
 
 ## Binding decisions
 
