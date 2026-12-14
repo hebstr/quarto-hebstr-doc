@@ -81,8 +81,25 @@ end
 
 function TestCodeFoldWindow:test_a_scaffold_without_a_fold_is_left_alone()
   local f = support.load_filter(FILTER, HTML)
-  local scaffold = pandoc.Div({ titlebar(), pandoc.CodeBlock("x") }, pandoc.Attr("", { "quarto-scaffold" }))
+  local scaffold = pandoc.Div(
+    { titlebar(), pandoc.CodeBlock("x"), pandoc.RawBlock("html", "</details>") },
+    pandoc.Attr("", { "quarto-scaffold" })
+  )
   lu.assertNil(f.Div(pandoc.Div({ scaffold }, pandoc.Attr("", { "code-with-filename" }))))
+end
+
+function TestCodeFoldWindow:test_a_fold_without_its_closer_is_left_alone()
+  local f = support.load_filter(FILTER, HTML)
+  local window = folded_window()
+  window.content[1].content:remove()
+  lu.assertNil(f.Div(window))
+end
+
+function TestCodeFoldWindow:test_a_fold_outside_a_scaffold_is_left_alone()
+  local f = support.load_filter(FILTER, HTML)
+  local window = folded_window()
+  window.content[1] = pandoc.Div(window.content[1].content, pandoc.Attr("", { "cell" }))
+  lu.assertNil(f.Div(window))
 end
 
 function TestCodeFoldWindow:test_a_div_that_is_no_window_is_left_alone()
