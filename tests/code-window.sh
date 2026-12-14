@@ -71,6 +71,8 @@ assert no "$off" '<pre><strong>sql' \
   'with code-window off, upstream gives the plain fence no window either'
 assert yes "$off" '<div data-code-filename="hello.R"><details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold">' \
   'a document that turns code-window off gets no window from the script block'
+assert no "$off" 'cw-auto' \
+  'a script block with no window carries no cw-auto marker'
 assert yes "$off" '<details class="code-fold"><summary>Code</summary><div class="code-with-filename"><div class="code-with-filename-file"><pre><strong>demo.R' \
   'with code-window off, a fold sits outside the box of an author-set filename too'
 
@@ -80,6 +82,8 @@ if [ "$failures" -ne 0 ]; then
   printf 'means post-render.lua is unwired or moved upstream, a fold inside the window means\n' >&2
   printf 'filters/code-fold-window.lua no longer matches the markup Quarto folds with, and\n' >&2
   printf 'a script block with no window means its DecoratedCodeBlock no longer reaches Quarto.\n' >&2
+  printf 'With code-window off, a window means the shortcode or upstream main.lua no longer\n' >&2
+  printf 'reads extensions.code-window.enabled, and cw-auto means a bare block keeps the marker.\n' >&2
   exit 1
 fi
 

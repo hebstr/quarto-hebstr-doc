@@ -237,6 +237,7 @@ return {
 
     ensure_js()
 
+    local windowed = lang ~= "" and code_window_enabled(meta)
     local classes = { "cell-code" }
     if lang ~= "" then
       table.insert(classes, 1, lang)
@@ -244,7 +245,9 @@ return {
     if numbers then
       table.insert(classes, "number-lines")
     end
-    table.insert(classes, "cw-auto")
+    if windowed then
+      table.insert(classes, "cw-auto")
+    end
 
     local cb_attrs = {}
     if s then
@@ -255,7 +258,7 @@ return {
     end
 
     local code = pandoc.CodeBlock(content, pandoc.Attr("", classes, cb_attrs))
-    if lang ~= "" and code_window_enabled(meta) then
+    if windowed then
       code = quarto.DecoratedCodeBlock({ filename = lang, code_block = code })
     end
 

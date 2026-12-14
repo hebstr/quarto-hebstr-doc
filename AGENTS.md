@@ -102,7 +102,7 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
 ## Shortcodes
 
 - `{{< script >}}` is HTML-only through a `is_format("html:js")` guard that returns before the file read.
-  It builds its own window node (`quarto.DecoratedCodeBlock`) unless the document turns code-window off, Quarto making windows before shortcodes run, and keeps `cw-auto` for code-window's `post-render.lua`: that contract is undocumented upstream.
+  It builds its own window node (`quarto.DecoratedCodeBlock`) unless the document turns code-window off, Quarto making windows before shortcodes run, and marks only the block it wraps with `cw-auto`, for code-window's `post-render.lua`: that contract is undocumented upstream.
 - `filetree.yml` is the only config source: Pandoc mangles Lua patterns in metadata.
 - `annotations` is project-relative (lexical check), `root` is unconstrained by design.
 - Every `ul` and `li` the filetree emits keeps its `role`: WebKit drops the list roles under `list-style: none`.

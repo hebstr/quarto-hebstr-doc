@@ -55,6 +55,7 @@ function TestAddCodeFiles:test_a_labelled_block_is_wrapped_in_its_window_node()
   lu.assertEquals(window.content[1].t, "CodeBlock")
   local bare = sc["script"](support.args("tests/fixtures/icons/main.rs"), support.kwargs({})).content[1]
   lu.assertEquals(bare.t, "CodeBlock")
+  lu.assertFalse(bare.classes:includes("cw-auto"))
 end
 
 function TestAddCodeFiles:test_a_document_that_disables_code_window_gets_no_window()
@@ -64,6 +65,7 @@ function TestAddCodeFiles:test_a_document_that_disables_code_window_gets_no_wind
     return sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({}), meta).content[1]
   end
   lu.assertEquals(first(false).t, "CodeBlock")
+  lu.assertFalse(first(false).classes:includes("cw-auto"))
   lu.assertEquals(first("FALSE").t, "CodeBlock")
   lu.assertEquals(first("no").t, "Div")
   lu.assertEquals(first("off").t, "Div")
