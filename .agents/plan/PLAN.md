@@ -123,7 +123,6 @@
   - Fragile hypothesis: the `cw-auto` contract `{{< script >}}` depends on. It broke silently at 1.9.1 (2026-12-14) and `tests/code-window.sh` now renders both sides (DESIGN-CODE-WINDOW.md).
 - **code-window moved from 1.5.1 to 1.11.0** (2026-12-14): Quarto 1.10.19 becomes the minimum, `post-render.lua` is wired, the `script` shortcode builds its own window unless the document turns code-window off, `filters/code-fold-window.lua` lifts every `code-fold` out of its window, and `--code-window-bg` stays upstream's; on `example.qmd` the 15 windows keep the computed styles of 1.5.1 and three element captures are pixel-identical.
   - Measurements, the adaptations, the edge cases compared against 1.5.1 and what stays open: DESIGN-CODE-WINDOW.md.
-  - Open: Quarto 1.10.19 is rendered nowhere locally (1.11.9 only); `render.yml` gained a `1.10.19` matrix leg on 2026-12-14, which closes this once a run of it is green.
 - **Naming**: the `-doc` suffix leaves room for other `hebstr-*` extensions (rename from `quarto-hebstr` done 2026-04-28).
 - **`fonts/register.R` stays out of the README** (2026-08-01): the user sources it from their own consumers. Do not reintroduce it as a fix for an oversight.
   - The removed passage published `source(Sys.glob(c(...))[1])`: an unmatched glob gives `character(0)`, `[1]` gives `NA`, and `source(NA)` fails at every R session. Any rewrite keeps an `if (length(found))`.
