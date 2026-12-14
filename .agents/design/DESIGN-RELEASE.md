@@ -15,6 +15,10 @@ The tool's reading, costs and revisit trigger are in `~/dotfiles/_meta/notes/dev
 - `release.yml` went: its `awk` extracted `## <version> (`, and the generated heading opens on `## [`.
 - The PR is merged by squash, never by merge commit.
   `isReleaseCommitMessage` (`src/release/commit.ts`) recognises the squashed subject `chore(release): vX.Y.Z (#N)` and the `Versionary-Release: true` trailer the squash body keeps (`squash_merge_commit_message` is `COMMIT_MESSAGES`); a merge commit's subject matches neither and would rest on `hasReleaseStateChangeAtHead`, not read.
+  GitHub enforces it since 2026-12-14: the repository allows squash merges only (`allow_merge_commit` and `allow_rebase_merge` false).
+- Ruleset `main` (id 29515752, 2026-12-14) on the default branch: deletion and force push blocked, no bypass actor.
+  Required PRs and required status checks were left out: both would refuse the user's direct pushes to `main`, the checks running after the push.
+  Tags `v*` stay unprotected, a deletion rule having to be lifted for each tag clean-up like the 1.x one.
 - Agents never merge the release PR, as they never tagged.
 
 ## The numbering restarts at 0.1.0
