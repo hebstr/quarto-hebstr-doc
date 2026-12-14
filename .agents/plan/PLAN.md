@@ -72,9 +72,9 @@
 - [ ] Move `script` and `filetree` out into standalone Quarto extensions (reopened 2026-09-27, widened to sharing the theme with `quarto-hebstr-book`).
   - Next: `/design` in a new conversation; its brief is the « Reopened » section of RECO-SHORTCODES-EXTRACTION.md.
   - A standalone `script` must carry the two `script` decisions below. The Naming decision anticipates an extraction.
-- [ ] Release through versionary, generated changelog included (user's decision, 2026-12-14); verdict, costs and trial in `~/dotfiles/_meta/notes/dev/versionary-reco.md`.
-  - Next: `/design`, opening on the note's scratch-clone trial, run by the user; it ends on the `AGENTS.md` « Release and git » rewrite.
-  - Owed to the user: breaking changes as majors (next release 2.0.0) or `Release-As` footers keeping them in minors, as 1.2.0, 1.3.0, 1.5.0, 1.6.0 and 1.7.0 did.
+- [ ] Release through versionary, generated changelog included (`/design` approved 2026-12-14: DESIGN-RELEASE.md; the tool's reading in `~/dotfiles/_meta/notes/dev/versionary-reco.md`).
+  - Steps: the takeover commit (`version.txt`, `versionary.jsonc` and its overrides, `CHANGELOG.md` cut); the release job in `render.yml`, `release.yml` removed; `AGENTS.md` « Release and git » and « SCSS » rewritten.
+  - Owed to the user: the Actions setting allowing PR creation, then the squash merge of the first release PR (2.0.0).
 
 ## Binding decisions
 
