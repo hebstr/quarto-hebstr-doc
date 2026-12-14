@@ -23,6 +23,8 @@ Where its `utils` helpers diverge from Quarto's own is in DESIGN-DOCX-CALLOUTS.m
 A Quarto custom node is stood in for by a plain table carrying only the fields its handler reads.
 `test_crossref_anx.lua`'s `float()` carries `identifier` and `type`, the one field the handler reads and the two it writes.
 `test_docx_callout_flatten.lua`'s `callout()` carries the fields Quarto's `Callout` constructor stores, the handler reading `title` and `content` through `quarto.utils`; the title slot is nil on an untitled callout.
+A node the handler builds rather than receives is stubbed by its real shape: `support.lua`'s `quarto.DecoratedCodeBlock` returns a `pandoc.Div` of class `decorated-code-block` carrying `filename`, the scaffold Quarto's own constructor emits, because a plain table placed in the `pandoc.Div` a shortcode returns is silently turned into an empty `Plain` (measured with `quarto pandoc lua`, Quarto 1.11.9).
+`test_add_code_files.lua`'s `code_of` descends through Divs to the first block, so a case reads the CodeBlock whether the shortcode wrapped it or not; the wrap itself is asserted by `test_a_labelled_block_is_wrapped_in_its_window_node`, which reads its class and `filename`, and by `test_a_document_that_disables_code_window_gets_no_window`, which reads the type of `.content[1]`, and the absence of `cw-auto` on its `false` case.
 
 ## Fixture shapes
 

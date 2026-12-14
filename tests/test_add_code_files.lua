@@ -61,6 +61,9 @@ end
 function TestAddCodeFiles:test_a_document_that_disables_code_window_gets_no_window()
   local sc = support.load_shortcode(FILTER, HTML)
   local function first(enabled)
+    if type(enabled) == "string" then
+      enabled = pandoc.Inlines({ pandoc.Str(enabled) })
+    end
     local meta = { extensions = { ["code-window"] = { enabled = enabled } } }
     return sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({}), meta).content[1]
   end
