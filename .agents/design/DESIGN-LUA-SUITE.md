@@ -6,7 +6,7 @@ What it cannot prove, that the shape a filter handles still reaches it inside Qu
 
 ## Running the suite
 
-`quarto pandoc lua tests/run.lua`, from the repo root, the command CI runs (`AGENTS.md` « Validation »).
+`quarto pandoc lua tests/run.lua`, from the repo root, the first check of `bash tests/all.sh`, which CI runs (`AGENTS.md` « Validation »).
 `quarto pandoc` is the pandoc Quarto bundles, the one the extension executes against.
 `run.lua` puts its own directory on `package.path`, so the `require` calls resolve, but every filter and fixture path in the tests is relative to the working directory: run from `tests/`, every case errors on `cannot open _extensions/hebstr-doc/filters/…` (measured 2026-12-13).
 

@@ -39,9 +39,6 @@ jobs:
         with:
           version: ${{ matrix.quarto }}
 
-      - name: Lua unit tests
-        run: quarto pandoc lua tests/run.lua
-
       - name: Lua type check (lua-language-server)
         run: |
           share=$(quarto --paths | sed -n 2p)
@@ -57,32 +54,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/luals" && tar -xzf "$RUNNER_TEMP/luals.tar.gz" -C "$RUNNER_TEMP/luals"
           "$RUNNER_TEMP/luals/bin/lua-language-server" --check . --checklevel Warning
 
-      - name: R syntax token assertions
-        run: bash tests/r-syntax-tokens.sh
-
-      - name: Python syntax token assertions
-        run: bash tests/python-syntax-tokens.sh
-
-      - name: Code window assertions
-        run: bash tests/code-window.sh
-
-      - name: Annexe float assertions
-        run: bash tests/anx-float.sh
-
-      - name: Figure pair assertions
-        run: bash tests/figure-pair.sh
-
-      - name: DOCX cell assertions
-        run: bash tests/docx-cell.sh
-
-      - name: DOCX template assertions
-        run: bash tests/docx-template.sh
-
-      - name: DOCX comment threading assertions
-        run: python3 tests/thread-docx.py
-
-      - name: Figure font assertions
-        run: bash tests/fonts-svg.sh
+      - name: Lua unit tests, render probes and DOCX threading
+        run: bash tests/all.sh
 
       - name: Render example.qmd (HTML)
         run: quarto render example.qmd --to hebstr-doc-html
