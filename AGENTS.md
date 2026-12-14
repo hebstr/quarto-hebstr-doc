@@ -31,6 +31,7 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
 - CSS gate order: `npm ci`, `stylelint --fix`, `prettier --write`, `stylelint`.
   Never re-enable `comment-whitespace-inside`: its autofix breaks the `scss:` region markers.
 - CI runs `quarto pandoc lua tests/run.lua`, the `tests/*.sh` render probes and `python3 tests/thread-docx.py`.
+  `render.yml` runs them on two Quarto versions: the floor leg of its matrix is the `quarto-required` minimum of `_extension.yml`, and the two move together.
 - A probe renders in a `mktemp -d` holding a copy of `_extensions/`, its `.qmd` and the files it reads, removed by its `EXIT` trap: nothing it writes lands in the tree.
 - Never add `--quiet` to a probe render: a failing render prints nothing, and a late Lua `error()` exits 0 leaving only an `ERROR` line.
 - A new probe condition is checked red against the mutation it guards.
