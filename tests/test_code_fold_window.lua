@@ -39,6 +39,7 @@ function TestCodeFoldWindow:test_the_fold_moves_outside_the_window()
   local window = out.content[2]
   lu.assertTrue(window.classes:includes("code-with-filename"))
   lu.assertTrue(window.classes:includes("code-window-auto"))
+  lu.assertEquals(#window.content, 2)
   lu.assertTrue(window.content[1].classes:includes("code-with-filename-file"))
   lu.assertEquals(window.content[2].t, "CodeBlock")
   lu.assertEquals(out.content[3].text, "</details>")
@@ -68,6 +69,13 @@ end
 function TestCodeFoldWindow:test_an_unfolded_window_is_left_alone()
   local f = support.load_filter(FILTER, HTML)
   local window = pandoc.Div({ titlebar(), pandoc.CodeBlock("x") }, pandoc.Attr("", { "code-with-filename" }))
+  lu.assertNil(f.Div(window))
+end
+
+function TestCodeFoldWindow:test_a_window_holding_more_than_its_scaffold_is_left_alone()
+  local f = support.load_filter(FILTER, HTML)
+  local window = folded_window()
+  window.content:insert(pandoc.Div({ pandoc.Para({ pandoc.Str("note") }) }))
   lu.assertNil(f.Div(window))
 end
 

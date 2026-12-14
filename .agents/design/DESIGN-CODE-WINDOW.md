@@ -25,19 +25,22 @@ Upstream changes that reached hebstr-doc, each measured on `example.qmd` and on 
     Quarto writes the opener as `"<details" .. open .. style .. ">"` (`render_folded_block` in its `filters/main.lua`), so `code-fold: show` gives `<details open class="code-fold">` and a `.hidden` block `class="code-fold hidden"`; the first form of the lift matched `<details class="code-fold">` alone and left a `show` fold inside the window.
     Upstream handles no `code-fold` (no rule or script names it in 1.11.0), so the case concerns any upstream user of `code-fold` with `auto-filename`.
   - The lift reaches a window with an author-set `filename` too, whose fold 1.5.1 left inside it, Quarto building that window before folding: changed on purpose, so a folded block looks the same whether its file is named or not.
+  - The lift does not read the code-window switch: with `enabled: false` it still moves a named fold out of Quarto's own `code-with-filename` Div, where Quarto puts the « Code » chip inside the file box (measured against `c51d1f4`).
+    Kept by the user on 2026-12-14 (walkthrough of the filter): the chip then sits above every folded block of a page, named or not, and a gate would be a third reader of the switch at post-render, where its merge with the format default is unmeasured.
 - 1.6.0 adds `--code-window-bg` and `--code-window-title-bg`, and a `body.quarto-dark .code-with-filename .code-with-filename-file` rule (0,3,1) outranking hebstr-doc's title bar rule (0,3,0): in dark mode the bar took a `color-mix()` of the page instead of `$code-window-titlebar-bg`.
   `theme-base.scss` sets `--code-window-title-bg` to `$code-window-titlebar-bg` in `:root`, which beats upstream's `:where(:root)`.
   `--code-window-bg` stays upstream's: the highlighted-lines chip mixes its text and ground from `currentColor` and that variable, and set to `$code-window-titlebar-bg` it put `rgb(27,27,27)` text on a `rgb(32,32,31)` chip in light mode.
   With upstream's value the chip measures 9.25:1 in light and 8.88:1 in dark, where 1.5.1 gave 4.05:1 and 1.11:1.
 
 Result: the 15 windows of `example.qmd` have identical computed class, parent, background, border, title bar and height to the 1.5.1 render in light and dark, and element captures of a folded block, the `script` block and a plain window are pixel-identical in both schemes (headless Chromium, 1280 px).
-On the edge cases, a `show` fold, a custom `code-summary`, an explicit `filename` without fold, `code-fold: false` and a document with code-window off render pixel-identical to 1.5.1 or within anti-aliasing (no channel off by more than 30); the folded explicit `filename` and the chip differ as described above.
+On the edge cases, a `show` fold, a custom `code-summary`, an explicit `filename` without fold, `code-fold: false` and a document with code-window off holding no named fold render pixel-identical to 1.5.1 or within anti-aliasing (no channel off by more than 30); the folded explicit `filename` and the chip differ as described above.
 The DOCX output is unchanged but for the file tree listing the new test.
 
 ## Open
 
 - Code annotations (`# <1>`) in a folded block were not rendered or compared.
   The lift requires the window to hold the scaffold alone, so an annotation list placed beside it would leave that fold inside the window.
+  A hand-written `.cell` Div does not stand in for an annotated chunk (2026-12-14): it lacks the `cell-annotation` Div knitr emits, and Quarto drops its first block whether the lift is wired or not, as at `c51d1f4`.
 - The highlighted-lines chip overlaps the copy button at the right of the title bar, as it already did under 1.5.1.
 - The fold lift reads Quarto's private fold markup (an opener `<details …class="code-fold…">` as the first inline, `</details>` as the last block); if Quarto changes it, the lift stops and the chip returns inside the window.
   `tests/test_code_fold_window.lua` pins the openers read on Quarto 1.11.9, and `tests/code-window.sh` renders them.
@@ -45,6 +48,8 @@ The DOCX output is unchanged but for the file tree listing the new test.
 
 ## What `tests/code-window.sh` rests on
 
-It renders two documents without R: a `.cell-code` fence folds only inside a `.cell` Div, so `code-window-probe.qmd` reaches the fold lift through a `show` fold and an author-named fold in such Divs and through the `{{< script >}}` block, and `code-window-off-probe.qmd` turns code-window off.
+It renders two documents without R: a `.cell-code` fence folds only inside a `.cell` Div, so `code-window-probe.qmd` reaches the fold lift through a `show` fold and an author-named fold in such Divs and through the `{{< script >}}` block, and `code-window-off-probe.qmd` turns code-window off and holds the `script` block and an author-named fold, whose lift it pins.
 Its needles are markup (`<div class="code-with-filename`), never the bare class name, which `icons/code-icons.css` carries inline in every page.
 Each assertion was checked red on 2026-12-14 against at least one of five mutations: `post-render.lua` unwired, `code-fold-window.lua` unwired, the shortcode returning its bare `CodeBlock`, the lift matching `<details class="code-fold">` alone, and the shortcode ignoring the `enabled` switch.
+The two off-probe assertions were checked red again on 2026-12-14 after the named fold joined that document, its `code-with-filename` Div ending the former `assert no` on that class: the `script` one against the shortcode ignoring the switch, the fold one against `code-fold-window.lua` unwired.
+`tests/test_code_fold_window.lua` pins the two parts of the lift no probe reaches, the single-scaffold guard (a window holding a second block is left alone) and the loop bound (the window gets back two blocks), each checked red against its mutation the same day.

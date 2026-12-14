@@ -7,3 +7,9 @@ extensions:
 ---
 
 {{< script hello.R >}}
+
+::: {.cell}
+```r {.cell-code filename="demo.R" code-fold="true"}
+y <- 2
+```
+:::

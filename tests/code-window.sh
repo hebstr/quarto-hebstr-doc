@@ -65,8 +65,10 @@ assert no "$on" '<div class="code-with-filename"><details' \
   'no author-named window wraps a fold'
 assert no "$on" 'cw-auto' \
   'no block keeps the cw-auto marker'
-assert no "$off" '<div class="code-with-filename' \
+assert yes "$off" '<div data-code-filename="hello.R"><details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold">' \
   'a document that turns code-window off gets no window from the script block'
+assert yes "$off" '<details class="code-fold"><summary>Code</summary><div class="code-with-filename"><div class="code-with-filename-file"><pre><strong>demo.R' \
+  'with code-window off, a fold sits outside the box of an author-set filename too'
 
 if [ "$failures" -ne 0 ]; then
   printf '\n%s of %s assertions failed. Read each FAIL line: a missing code-window-auto\n' \
