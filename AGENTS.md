@@ -32,6 +32,7 @@ Former names: `DEFERRED.md` for `PLAN-DEFERRED.md`, `DOCX-GT-WIDTH.md` and `DOCX
   Never re-enable `comment-whitespace-inside`: its autofix breaks the `scss:` region markers.
 - `bash tests/all.sh` is the test gate, locally and in CI: it runs `quarto pandoc lua tests/run.lua`, every other `tests/*.sh` render probe (by glob, so a new probe needs no workflow step) and `python3 tests/thread-docx.py`, each to the end, and fails if one failed.
   `render.yml` runs it on two Quarto versions: the floor leg of its matrix is the `quarto-required` minimum of `_extension.yml`, and the two move together.
+  `setup-r-dependencies` keeps `install-quarto: false`: its default installs the latest Quarto as soon as a `.qmd` exists, and `quarto-actions/setup` then refuses the floor's `.deb` as a downgrade (quarto-actions #126).
 - A probe renders in a `mktemp -d` holding a copy of `_extensions/`, its `.qmd` and the files it reads, removed by its `EXIT` trap: nothing it writes lands in the tree.
 - Never add `--quiet` to a probe render: a failing render prints nothing, and a late Lua `error()` exits 0 leaving only an `ERROR` line.
 - A new probe condition is checked red against the mutation it guards.
