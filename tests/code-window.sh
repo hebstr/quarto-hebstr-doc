@@ -65,6 +65,10 @@ assert no "$on" '<div class="code-with-filename"><details' \
   'no author-named window wraps a fold'
 assert no "$on" 'cw-auto' \
   'no block keeps the cw-auto marker'
+assert yes "$off" '<pre class="sourceCode sql' \
+  'with code-window off, the plain sql fence still renders'
+assert no "$off" '<pre><strong>sql' \
+  'with code-window off, upstream gives the plain fence no window either'
 assert yes "$off" '<div data-code-filename="hello.R"><details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold">' \
   'a document that turns code-window off gets no window from the script block'
 assert yes "$off" '<details class="code-fold"><summary>Code</summary><div class="code-with-filename"><div class="code-with-filename-file"><pre><strong>demo.R' \

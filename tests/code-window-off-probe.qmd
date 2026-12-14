@@ -6,6 +6,10 @@ extensions:
     enabled: false
 ---
 
+```sql
+select 1
+```
+
 {{< script hello.R >}}
 
 ::: {.cell}

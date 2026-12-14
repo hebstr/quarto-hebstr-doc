@@ -64,7 +64,10 @@ function TestAddCodeFiles:test_a_document_that_disables_code_window_gets_no_wind
     return sc["script"](support.args("tests/fixtures/hello.R"), support.kwargs({}), meta).content[1]
   end
   lu.assertEquals(first(false).t, "CodeBlock")
-  lu.assertEquals(first("no").t, "CodeBlock")
+  lu.assertEquals(first("FALSE").t, "CodeBlock")
+  lu.assertEquals(first("no").t, "Div")
+  lu.assertEquals(first("off").t, "Div")
+  lu.assertEquals(first("0").t, "Div")
   lu.assertEquals(first(true).t, "Div")
   lu.assertEquals(first(nil).t, "Div")
   lu.assertEquals(first("wobble").t, "Div")

@@ -82,7 +82,7 @@ local function code_window_enabled(meta)
   if type(enabled) == "boolean" then
     return enabled
   end
-  return booleans[pandoc.utils.stringify(enabled):lower()] ~= false
+  return pandoc.utils.stringify(enabled):lower() ~= "false"
 end
 
 local function parse_lines(spec)
