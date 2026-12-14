@@ -72,6 +72,10 @@
 - [ ] Move `script` and `filetree` out into standalone Quarto extensions (reopened 2026-09-27, widened to sharing the theme with `quarto-hebstr-book`).
   - Next: `/design` in a new conversation; its brief is the « Reopened » section of RECO-SHORTCODES-EXTRACTION.md.
   - A standalone `script` must carry the two `script` decisions below. The Naming decision anticipates an extraction.
+- [ ] Replace Dependabot with Renovate through the Mend app, no automerge (accepted by the user 2026-12-14).
+  - Gain: one regex manager keeps the `jolars/versionary` SHA pin and its `versionary-version` input in one PR, another tracks lua-language-server in `render.yml`'s `curl` URL; Dependabot sees neither.
+  - Prerequisite, the user's: install the Mend Renovate app on the repository.
+  - Next: `/design` in a new conversation, its brief in `.agents/handoff/HANDOFF.md`.
 - [x] Release through versionary, numbering restarted at 0.1.0 (2026-12-14): `v0.1.0` published from the squash merge of PR #11 (`855228d`); rationale, the first release and what stays open in DESIGN-RELEASE.md.
 
 ## Binding decisions
